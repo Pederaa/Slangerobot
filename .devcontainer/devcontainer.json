@@ -15,10 +15,13 @@
     "workspaceFolder": "/root/ros_ws/src",
 	"containerEnv": {
 		/* Uncomment to allow the container to access the X server on the host e.g. to run Rviz and other GUI tools*/
-    	"DISPLAY": "${localEnv:DISPLAY}"
+    	"DISPLAY": "${localEnv:DISPLAY}",
+		"LIBGL_ALWAYS_SOFTWARE": "1"
     },
 	"mounts": [
 		/* Uncomment to allow the container to access the X server on the host e.g. to run Rviz and other GUI tools */
+		
+    	"source=${localEnv:HOME}/.ssh,target=/root/.ssh,type=bind,readonly",
 		{
 			"source": "/tmp/.X11-unix",
 			"target": "/tmp/.X11-unix",
@@ -43,7 +46,11 @@
             "extensions": [
                 "mhutchie.git-graph",
                 // "eamodio.gitlens",
-                // "donjayamanne.githistory",
+                "donjayamanne.githistory",
+
+				"smilerobotics.urdf",
+				"dotjoshjohnson.xml",
+				"redhat.vscode-xml",
                  "ms-python.vscode-pylance",
                 "ms-python.python",
 				"ms-vscode.cpptools"
