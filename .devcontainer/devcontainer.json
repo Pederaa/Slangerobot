@@ -17,12 +17,14 @@
 	"containerEnv": {
 		/* Uncomment to allow the container to access the X server on the host e.g. to run Rviz and other GUI tools*/
     	"DISPLAY": "${localEnv:DISPLAY}",
-		"LIBGL_ALWAYS_SOFTWARE": "1"
+		"LIBGL_ALWAYS_SOFTWARE": "1",
+		"SSH_AUTH_SOCK": "/ssh-agent"
     },
 	"mounts": [
 		/* Uncomment to allow the container to access the X server on the host e.g. to run Rviz and other GUI tools */
 		
-    	"source=${localEnv:HOME}/.ssh,target=/home/.ssh,type=bind,readonly",
+    	// "source=${localEnv:HOME}/.ssh,target=/root/.ssh,type=bind,readonly",
+		"source=${localEnv:SSH_AUTH_SOCK},target=/ssh-agent,type=bind",
 		{
 			"source": "/tmp/.X11-unix",
 			"target": "/tmp/.X11-unix",
@@ -41,6 +43,7 @@
 			"type": "bind"
 		}
     ],
+
     "customizations": {
         "vscode": {
             "settings": {},
