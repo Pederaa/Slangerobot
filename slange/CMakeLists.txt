@@ -26,7 +26,7 @@ if(BUILD_TESTING)
 endif()
 
 install(DIRECTORY
-  launch
+  launch urdf rviz
   DESTINATION share/${PROJECT_NAME}/
 )
 
