@@ -28,7 +28,7 @@
 			"type": "bind"
 		},
 		{
-			"source": "${localEnv:XAUTHORITY:-$HOME/.Xauthority}",
+			"source": "${localEnv:HOME}/.Xauthority",
 			"target": "/root/.Xauthority",
 			"type": "bind"
 		},
