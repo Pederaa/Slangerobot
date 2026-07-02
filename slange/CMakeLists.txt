@@ -25,4 +25,21 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+install(DIRECTORY
+  launch
+  DESTINATION share/${PROJECT_NAME}/
+)
+
+add_executable(minimal_publisher src/minimal_publisher)
+add_executable(minimal_subscriber src/minimal_subscriber)
+
+ament_target_dependencies(minimal_publisher rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
+ament_target_dependencies(minimal_subscriber rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
+
+install (TARGETS
+  minimal_publisher
+  minimal_subscriber
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()
