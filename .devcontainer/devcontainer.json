@@ -57,7 +57,8 @@
 				"redhat.vscode-xml",
                  "ms-python.vscode-pylance",
                 "ms-python.python",
-				"ms-vscode.cpptools"
+				"ms-vscode.cpptools",
+				"ms-vscode.cmake-tools"
 				// "ms-vscode.cpptools-extension-pack"
               ]
         }
