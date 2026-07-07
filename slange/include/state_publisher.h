@@ -18,9 +18,10 @@ class state_publisher : public rclcpp::Node
         double angle = 0.0;
 
         double angle_inc = 0.005;
+        int ledd_number=15;
 
     public:
-        state_publisher(rclcpp::NodeOptions options);
+        state_publisher(rclcpp::NodeOptions options, int ledd_number);
         ~state_publisher();
 
         void publish();

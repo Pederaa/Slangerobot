@@ -6,14 +6,18 @@
 #include <cmath>
 #include <thread>
 #include <chrono>
+#include <string>
 
 #include <state_publisher.h>
 
 using namespace std::chrono;
 
-state_publisher::state_publisher(rclcpp::NodeOptions options) : rclcpp::Node("state_publisher", options){
+state_publisher::state_publisher(rclcpp::NodeOptions options, int ledd_number) : rclcpp::Node("state_publisher", options){
         joint_pub_ = this->create_publisher<sensor_msgs::msg::JointState>("joint_states",10);
         broadcaster = std::make_shared<tf2_ros::TransformBroadcaster>(this);
+
+        this->ledd_number = ledd_number;
+
         RCLCPP_INFO(this->get_logger(),"Starting state publisher");
 
         timer_=this->create_wall_timer(33ms,std::bind(&state_publisher::publish,this));
@@ -29,14 +33,16 @@ void state_publisher::publish(){
     const auto ts = this->get_clock()->now();
     joint_state.header.stamp = ts;
 
-    int snakeLen = 15;
+    std::vector<std::string> joint_state_names(this->ledd_number);
+    std::vector<double> joint_state_positions(this->ledd_number);
 
-    string[] joint_state.name[snakeLen];
-    float[] joint_state.position[snakeLen];
-    for (int i=0; i<snakeLen; i++){
-        joint_state.name.at(i) = str(i) + "_to_act";
-        joint_state.position.at(i) = this->angle;
+    for (int i=0; i<this->ledd_number; i++){
+        joint_state_names.at(i) = std::to_string(i) + "_to_act";
+        joint_state_positions.at(i) = this->angle;
     }
+
+    joint_state.name = joint_state_names;
+    joint_state.position = joint_state_positions;
 
     t.header.stamp = ts;
 
@@ -67,8 +73,14 @@ void state_publisher::publish(){
 }
 
 int main(int argc, char * argv[]){
+    int snake_len = 15;
+    for (int i=0; i<argc; i++){
+        if (std::string(argv[i]) == "snake_len"){
+            snake_len = atoi(argv[i+1]);
+        }
+    }
     rclcpp::init(argc,argv);
-    rclcpp::spin(std::make_shared<state_publisher>(rclcpp::NodeOptions()));
+    rclcpp::spin(std::make_shared<state_publisher>(rclcpp::NodeOptions(), snake_len));
     rclcpp::shutdown();
     return 0;
 }

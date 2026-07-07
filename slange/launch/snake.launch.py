@@ -14,32 +14,16 @@ from ros_gz_sim.actions import GzServer
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
-    ld = LaunchDescription()
-
     slange_pkg_path = get_package_share_directory("slange")
     urdf_path = os.path.join(slange_pkg_path, 'urdf', 'snake.urdf')
     rviz_config_path =  os.path.join(slange_pkg_path, 'rviz', 'urdf.rviz')
-    wordls_path = os.path.join(slange_pkg_path, 'worlds')
-    gz_launch_path = os.path.join(slange_pkg_path, 'launch', 'snake.launch.py')
 
-
-    # Legger til rviz konfigurasjonen
-    rviz_arg = DeclareLaunchArgument(name="rvizconfig", default_value=rviz_config_path, description="Absoulute path to the rviz config file")
-    ld.add_action(rviz_arg)
-
-    robot_contents = FileContent(PathJoinSubstitution([slange_pkg_path, 'urdf', 'snake.urdf']))
-    robot_desc = xacro.process_file(urdf_path).toxml()
     use_sim_time = LaunchConfiguration('use_sim_time', default='false')
 
-    return LaunchDescription([
-        # IncludeLaunchDescription(
-        #     PythonLaunchDescriptionSource(gz_launch_path),
-        #     launch_arguments={
-        #         'gz_args': os.path.join(slange_pkg_path, 'worlds/example_world.sdf'),  # Replace with your own world file
-        #         'on_exit_shutdown': 'True'
-        #     }.items(),
-        # ),
+    snake_len = 50
+    createSnakeURDF(urdf_path, snake_len)
 
+    return LaunchDescription([
         DeclareLaunchArgument(
             'use_sim_time',
             default_value='false',
@@ -69,33 +53,23 @@ def generate_launch_description():
         Node(
             package='slange',
             executable='state_publisher',
-            name='State_publisher'
+            name='State_publisher',
+            arguments=["snake_len", str(snake_len)]
         )
-
-        # Starter minimal publisher-noden
-        # Node(
-        #     package='slange',
-        #     executable='minimal_publisher',
-        #     name='Drunken_sailor'
-        # ),
-
-        # # Starter minial subscriber noden
-        # Node(
-        #     package='slange',
-        #     executable='minimal_subscriber',
-        #     name='Spymaster'
-        # ),
-
     ])
 
-    # return launch.LaunchDescription([
-    #     launch_ros.actions.Node(
-    #         package='slange',
-    #         executable='minimal_publisher',
-    #         name='Drunken_sailor'),
 
-    #     launch_ros.actions.Node(
-    #         package='slange',
-    #         executable='minimal_subscriber',
-    #         name='Spymaster'),
-    # ])
+def createSnakeURDF(urdf_path, snake_len):
+    string = '<?xml version="1.0"?>' + '\n'
+    string += '<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="slangerobot">' + '\n'
+    string += '<xacro:include filename="$(find slange)/urdf/ledd.urdf"/>' + '\n'
+
+    for i in range(1, snake_len):
+        string += f'<xacro:ledd index="{i}"/>' + '\n'
+    
+    string += f'<xacro:ledd index="{snake_len}" end="true"/>' + '\n'
+
+    string += '</robot>'
+
+    with open(urdf_path, "w") as file:
+        file.write(string)
