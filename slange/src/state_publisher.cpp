@@ -11,24 +11,57 @@
 
 using namespace std::chrono;
 
-state_publisher::state_publisher(rclcpp::NodeOptions options=rclcpp::NodeOptions())
-{
-    Node("state_publisher", options){
+state_publisher::state_publisher(rclcpp::NodeOptions options) : rclcpp::Node("state_publisher", options){
         joint_pub_ = this->create_publisher<sensor_msgs::msg::JointState>("joint_states",10);
         broadcaster = std::make_shared<tf2_ros::TransformBroadcaster>(this);
         RCLCPP_INFO(this->get_logger(),"Starting state publisher");
 
-        timer_=this->create_wall_timer(33ms,std::bind(&StatePublisher::publish,this));
+        timer_=this->create_wall_timer(33ms,std::bind(&state_publisher::publish,this));
     }
-}
+
+state_publisher::~state_publisher(){}
+
 
 void state_publisher::publish(){
+    geometry_msgs::msg::TransformStamped t;
+    sensor_msgs::msg::JointState joint_state;
+
+    const auto ts = this->get_clock()->now();
+    joint_state.header.stamp = ts;
+    joint_state.name={"first_to_second"};
+    joint_state.position={this->angle};
+
+    t.header.stamp = ts;
+
+    t.header.frame_id="odom";
+    t.child_frame_id="axis";
+
+    t.transform.translation.x=cos(this->angle)*2;
+    t.transform.translation.x=sin(this->angle)*2;
+    t.transform.translation.z=0;
+
+    tf2::Quaternion q;
+
+    q.setRPY(0,0,this->angle);
+    t.transform.rotation.x=q.x();
+    t.transform.rotation.y=q.y();
+    t.transform.rotation.z=q.z();
+    t.transform.rotation.w=q.w();
+
+    this->angle+=this->angle_inc;
+    if (this->angle<-0.5 || this->angle>0.5){
+        this->angle_inc *= -1;
+    }
+
+    this->broadcaster->sendTransform(t);
+    this->joint_pub_->publish(joint_state);
+
     RCLCPP_INFO_THROTTLE(this->get_logger(), *this->get_clock(), 1000, "Publishing joint state");
 }
 
 int main(int argc, char * argv[]){
     rclcpp::init(argc,argv);
-    rclcpp::spin(std::make_shared<state_publisher>());
+    rclcpp::spin(std::make_shared<state_publisher>(rclcpp::NodeOptions()));
     rclcpp::shutdown();
     return 0;
 }

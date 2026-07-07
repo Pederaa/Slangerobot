@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.20)
 project(slange)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -26,19 +26,24 @@ if(BUILD_TESTING)
 endif()
 
 install(DIRECTORY
-  launch urdf rviz
+  launch urdf rviz worlds
   DESTINATION share/${PROJECT_NAME}/
 )
 
-add_executable(minimal_publisher src/minimal_publisher)
-add_executable(minimal_subscriber src/minimal_subscriber)
+add_executable(minimal_publisher src/minimal_publisher.cpp)
+add_executable(minimal_subscriber src/minimal_subscriber.cpp)
+add_executable(state_publisher src/state_publisher.cpp)
 
 ament_target_dependencies(minimal_publisher rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
 ament_target_dependencies(minimal_subscriber rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
+ament_target_dependencies(state_publisher rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
+
+target_include_directories(state_publisher PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 install (TARGETS
   minimal_publisher
   minimal_subscriber
+  state_publisher
   DESTINATION lib/${PROJECT_NAME}
 )
 

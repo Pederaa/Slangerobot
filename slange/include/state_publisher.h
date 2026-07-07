@@ -7,11 +7,22 @@
 #include <thread>
 #include <chrono>
 
-class state_publisher
+class state_publisher : public rclcpp::Node
 {
-private:
-    publish();
-public:
-    state_publisher(rclcpp::NodeOptions options=rclcpp::NodeOptions());
-    ~state_publisher();
+    private:
+        rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr joint_pub_;
+        std::shared_ptr<tf2_ros::TransformBroadcaster> broadcaster;
+        rclcpp::TimerBase::SharedPtr timer_;
+
+        double t = 0.0;
+        double angle = 0.0;
+
+        double angle_inc = 0.005;
+
+    public:
+        state_publisher(rclcpp::NodeOptions options);
+        ~state_publisher();
+
+        void publish();
+
 };
