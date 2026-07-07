@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="slangerobot">
+    <xacro:include filename="$(find slange)/urdf/ledd.urdf" />
+
+    <xacro:ledd index="1"/>
+    <xacro:ledd index="2"/>
+    <xacro:ledd index="3"/>
+    <xacro:ledd index="4"/> 
+    
+    <link name="link5">
+        <visual name="">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <sphere radius="0.01"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
+</robot>

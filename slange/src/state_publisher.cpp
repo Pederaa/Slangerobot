@@ -28,16 +28,16 @@ void state_publisher::publish(){
 
     const auto ts = this->get_clock()->now();
     joint_state.header.stamp = ts;
-    joint_state.name={"first_to_second"};
-    joint_state.position={this->angle};
+    joint_state.name={"1_to_act", "2_to_act", "3_to_act", "4_to_act"};
+    joint_state.position={this->angle, this->angle, this->angle, this->angle};
 
     t.header.stamp = ts;
 
     t.header.frame_id="odom";
     t.child_frame_id="axis";
 
-    t.transform.translation.x=cos(this->angle)*2;
-    t.transform.translation.x=sin(this->angle)*2;
+    t.transform.translation.x=cos(this->angle);
+    t.transform.translation.y=-sin(this->angle);
     t.transform.translation.z=0;
 
     tf2::Quaternion q;

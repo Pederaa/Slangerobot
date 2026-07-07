@@ -18,7 +18,7 @@ Visualization Manager:
       Name: TF
       Value: true
   Global Options:
-    Fixed Frame: first
+    Fixed Frame: link1
   Tools:
     - Class: rviz_default_plugins/MoveCamera
   Value: true
