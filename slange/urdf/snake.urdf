@@ -6,15 +6,16 @@
     <xacro:ledd index="1"/>
     <xacro:ledd index="2"/>
     <xacro:ledd index="3"/>
-    <xacro:ledd index="4"/> 
-    
-    <link name="link5">
-        <visual name="">
-            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
-            <geometry>
-                <sphere radius="0.01"/>
-            </geometry>
-            <material name="red"/>
-        </visual>
-    </link>
+    <xacro:ledd index="4"/>
+    <xacro:ledd index="5"/>
+    <xacro:ledd index="6"/>
+    <xacro:ledd index="7"/>
+    <xacro:ledd index="8"/>
+    <xacro:ledd index="9"/>
+    <xacro:ledd index="10"/>
+    <xacro:ledd index="11"/>
+    <xacro:ledd index="12"/>
+    <xacro:ledd index="13"/>
+    <xacro:ledd index="14"/>
+    <xacro:ledd index="15" end="true"/> 
 </robot>

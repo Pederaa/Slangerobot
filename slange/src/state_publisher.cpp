@@ -28,8 +28,15 @@ void state_publisher::publish(){
 
     const auto ts = this->get_clock()->now();
     joint_state.header.stamp = ts;
-    joint_state.name={"1_to_act", "2_to_act", "3_to_act", "4_to_act"};
-    joint_state.position={this->angle, this->angle, this->angle, this->angle};
+
+    int snakeLen = 15;
+
+    string[] joint_state.name[snakeLen];
+    float[] joint_state.position[snakeLen];
+    for (int i=0; i<snakeLen; i++){
+        joint_state.name.at(i) = str(i) + "_to_act";
+        joint_state.position.at(i) = this->angle;
+    }
 
     t.header.stamp = ts;
 

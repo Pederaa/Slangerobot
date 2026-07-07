@@ -2,7 +2,7 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ledd">
     <xacro:property name="ledd_length" value="0.5"/>
     <xacro:property name="ledd_dimensions" value="${ledd_length} 0.3 0.1"/>
-    <xacro:property name="motor_radius" value="0.1"/>
+    <xacro:property name="motor_radius" value="0.02"/>
 
     <!-- ======= MATERIALS ======= -->
     <material name="green">
@@ -14,7 +14,7 @@
     </material>
 
     <!-- ======= LINKS ======= -->
-    <xacro:macro name="ledd" params="index">
+    <xacro:macro name="ledd" params="index end:=false">
         <link name="link${index}">
             <visual>
                 <geometry>
@@ -24,30 +24,32 @@
             </visual>
         </link>
 
-        <link name="actuator${index}">
-            <visual name="">
-                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 2.0"/>
-                <geometry>
-                    <cylinder radius="${motor_radius}" length="0.1"/>
-                </geometry>
-                <material name="red"/>
-            </visual>
-        </link>
+        <xacro:unless value="${end}">
+            <link name="actuator${index}">
+                <visual name="">
+                    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 2.0"/>
+                    <geometry>
+                        <cylinder radius="${motor_radius}" length="0.1"/>
+                    </geometry>
+                    <material name="red"/>
+                </visual>
+            </link>
 
-    <!-- ======= JOINTS ======= -->
-    <joint name="${index}_to_act" type="revolute">
-        <origin xyz="${ledd_length/2 + motor_radius} 0.0 0.0" rpy="0.0 0.0 0.0"/>
-        <parent link="link${index}"/>
-        <child link="actuator${index}"/>
+            <joint name="${index}_to_act" type="revolute">
+                <origin xyz="${ledd_length/2 + motor_radius} 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <parent link="link${index}"/>
+                <child link="actuator${index}"/>
 
-        <axis xyz="0.0 0.0 1.0"/>
-        <limit lower="-1.0" upper="1.0" effort="0.0" velocity="0.0"/>
-    </joint>
+                <axis xyz="0.0 0.0 1.0"/>
+                <limit lower="-1.0" upper="1.0" effort="0.0" velocity="0.0"/>
+            </joint>
 
-    <joint name="act_to_${index+1}" type="fixed">
-        <origin xyz="${ledd_length/2 + motor_radius} 0.0 0.0"/>
-        <parent link="actuator${index}"/>
-        <child link="link${index+1}"/>        
-    </joint>
+            <joint name="act_to_${index+1}" type="fixed">
+                <origin xyz="${ledd_length/2 + motor_radius} 0.0 0.0"/>
+                <parent link="actuator${index}"/>
+                <child link="link${index+1}"/>        
+            </joint>
+
+        </xacro:unless>
     </xacro:macro>
 </robot>
