@@ -2,7 +2,7 @@ import os, xacro
 
 from launch import LaunchDescription
 from launch.substitutions import FileContent, PathJoinSubstitution, LaunchConfiguration, Command
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
 
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
@@ -19,8 +19,10 @@ def generate_launch_description():
     rviz_config_path =  os.path.join(slange_pkg_path, 'rviz', 'urdf.rviz')
 
     use_sim_time = LaunchConfiguration('use_sim_time', default='false')
+    ros_gz_sim_pkg_path = get_package_share_directory("ros_gz_sim")
+    gz_launch_path = PathJoinSubstitution([ros_gz_sim_pkg_path, 'launch', 'gz_sim.launch.py'])
 
-    snake_len = 50
+    snake_len = 10
     createSnakeURDF(urdf_path, snake_len)
 
     return LaunchDescription([
@@ -29,13 +31,37 @@ def generate_launch_description():
             default_value='false',
             description='Use simulation (Gazebo) clock if true'),
         
-        # Åpner et rviz vindu
-        Node(
-            package='rviz2',
-            executable='rviz2',
-            arguments=['-d', rviz_config_path],
-            output='screen'
+        SetEnvironmentVariable(
+            'GZ_SIM_RESOURCE_PATH',
+            PathJoinSubstitution([slange_pkg_path, 'urdf'])
         ),
+
+        SetEnvironmentVariable(
+            'GZ_SIM_PLUGIN_PATH',
+            PathJoinSubstitution([slange_pkg_path, 'plugins'])
+        ),
+    
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(gz_launch_path),
+            launch_arguments={
+                'gz_args': [PathJoinSubstitution([slange_pkg_path, 'worlds/example_world.sdf'])],
+                'on_exit_shutdown': 'True'
+            }.items(),
+        ),
+        
+        # Node(
+        #     package='gz',
+        #     executable='sim',
+        #     arguments=['--reptype', 'gz.msgs.Boolean', '--timeout', '1000', '--req', ""]
+        # ),
+        
+        # Åpner et rviz vindu
+        # Node(
+        #     package='rviz2',
+        #     executable='rviz2',
+        #     arguments=['-d', rviz_config_path],
+        #     output='screen'
+        # ),
 
         Node(
             package='robot_state_publisher',
@@ -51,6 +77,17 @@ def generate_launch_description():
         ),
 
         Node(
+            package='ros_gz_sim',
+            executable='create',
+            arguments=[
+                '-topic', 'robot_description',
+                '-name', 'snake',
+                '-z', '0.5'
+            ],
+            output='screen'
+        ),
+
+        Node(
             package='slange',
             executable='state_publisher',
             name='State_publisher',
@@ -63,6 +100,22 @@ def createSnakeURDF(urdf_path, snake_len):
     string = '<?xml version="1.0"?>' + '\n'
     string += '<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="slangerobot">' + '\n'
     string += '<xacro:include filename="$(find slange)/urdf/ledd.urdf"/>' + '\n'
+
+    string += '<link name="world_link">' + '\n'
+    string += '<visual name="">' + '\n'
+    string += '<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>' + '\n'
+    string += '<geometry>' + '\n'
+    string += '<box size="0.0 0.0 0.0"/>' + '\n'
+    string += '</geometry>' + '\n'
+    string += '</visual>' + '\n'
+    string += '</link>' + '\n'
+
+    string += '<joint name="world_to_snake" type="continuous">' + '\n'
+    string += '<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>' + '\n'
+    string += '<parent link="world_link"/>' + '\n'
+    string += '<child link="link1"/>' + '\n'
+    string += '<axis xyz="0.0 0.0 1.0"/>'
+    string += '</joint>' + '\n'
 
     for i in range(1, snake_len):
         string += f'<xacro:ledd index="{i}"/>' + '\n'

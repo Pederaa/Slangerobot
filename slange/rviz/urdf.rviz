@@ -12,13 +12,13 @@ Visualization Manager:
       Class: rviz_default_plugins/RobotModel
       Description Topic:
         Value: /robot_description
-      Name: RobotModel
+      Name: Slange
       Value: true
     - Class: rviz_default_plugins/TF
       Name: TF
       Value: true
   Global Options:
-    Fixed Frame: link1
+    Fixed Frame: world_link
   Tools:
     - Class: rviz_default_plugins/MoveCamera
   Value: true

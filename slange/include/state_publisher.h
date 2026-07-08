@@ -16,6 +16,7 @@ class state_publisher : public rclcpp::Node
 
         double t = 0.0;
         double angle = 0.0;
+        double time = 0.0;
 
         double angle_inc = 0.005;
         int ledd_number=15;

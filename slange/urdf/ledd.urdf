@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ledd">
-    <xacro:property name="ledd_length" value="0.5"/>
+    <xacro:property name="ledd_length" value="0.2"/>
     <xacro:property name="ledd_dimensions" value="${ledd_length} 0.3 0.1"/>
-    <xacro:property name="motor_radius" value="0.02"/>
+    <xacro:property name="motor_radius" value="0.01"/>
 
     <!-- ======= MATERIALS ======= -->
     <material name="green">
@@ -35,7 +35,7 @@
                 </visual>
             </link>
 
-            <joint name="${index}_to_act" type="revolute">
+            <joint name="j${index}_to_act" type="revolute">
                 <origin xyz="${ledd_length/2 + motor_radius} 0.0 0.0" rpy="0.0 0.0 0.0"/>
                 <parent link="link${index}"/>
                 <child link="actuator${index}"/>

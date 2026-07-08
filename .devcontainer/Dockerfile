@@ -7,7 +7,7 @@ RUN sudo apt update && sudo apt upgrade -y
 
 # Install essential packages
 RUN sudo apt install -y wget \
-    ros-jazzy-ros-ign-bridge
+    ros-jazzy-ros-gz-bridge
 
 # Create overlay workspace
 WORKDIR /root/ros_ws/src

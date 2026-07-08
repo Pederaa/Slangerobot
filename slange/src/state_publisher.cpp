@@ -27,7 +27,7 @@ state_publisher::~state_publisher(){}
 
 
 void state_publisher::publish(){
-    geometry_msgs::msg::TransformStamped t;
+    // geometry_msgs::msg::TransformStamped t;
     sensor_msgs::msg::JointState joint_state;
 
     const auto ts = this->get_clock()->now();
@@ -36,37 +36,43 @@ void state_publisher::publish(){
     std::vector<std::string> joint_state_names(this->ledd_number);
     std::vector<double> joint_state_positions(this->ledd_number);
 
-    for (int i=0; i<this->ledd_number; i++){
-        joint_state_names.at(i) = std::to_string(i) + "_to_act";
-        joint_state_positions.at(i) = this->angle;
+    joint_state_names.at(0) = "world_to_snake";
+    joint_state_positions.at(0) = -sin(this->time*3);
+
+    for (int i=1; i<this->ledd_number; i++){
+        joint_state_names.at(i) = "j" + std::to_string(i) + "_to_act";
+
+        joint_state_positions.at(i) = sin(this->time*3 - i);
     }
+
+    this->time += 1;
 
     joint_state.name = joint_state_names;
     joint_state.position = joint_state_positions;
 
-    t.header.stamp = ts;
+    // t.header.stamp = ts;
 
-    t.header.frame_id="odom";
-    t.child_frame_id="axis";
+    // t.header.frame_id="odom";
+    // t.child_frame_id="axis";
 
-    t.transform.translation.x=cos(this->angle);
-    t.transform.translation.y=-sin(this->angle);
-    t.transform.translation.z=0;
+    // t.transform.translation.x=cos(this->angle);
+    // t.transform.translation.y=-sin(this->angle);
+    // t.transform.translation.z=0;
 
-    tf2::Quaternion q;
+    // tf2::Quaternion q;
 
-    q.setRPY(0,0,this->angle);
-    t.transform.rotation.x=q.x();
-    t.transform.rotation.y=q.y();
-    t.transform.rotation.z=q.z();
-    t.transform.rotation.w=q.w();
+    // q.setRPY(0,0,this->angle);
+    // t.transform.rotation.x=q.x();
+    // t.transform.rotation.y=q.y();
+    // t.transform.rotation.z=q.z();
+    // t.transform.rotation.w=q.w();
 
     this->angle+=this->angle_inc;
     if (this->angle<-0.5 || this->angle>0.5){
         this->angle_inc *= -1;
     }
 
-    this->broadcaster->sendTransform(t);
+    // this->broadcaster->sendTransform(t);
     this->joint_pub_->publish(joint_state);
 
     RCLCPP_INFO_THROTTLE(this->get_logger(), *this->get_clock(), 1000, "Publishing joint state");

@@ -1,6 +1,19 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="slangerobot">
 <xacro:include filename="$(find slange)/urdf/ledd.urdf"/>
+<link name="world_link">
+<visual name="">
+<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+<geometry>
+<box size="0.0 0.0 0.0"/>
+</geometry>
+</visual>
+</link>
+<joint name="world_to_snake" type="continuous">
+<origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+<parent link="world_link"/>
+<child link="link1"/>
+<axis xyz="0.0 0.0 1.0"/></joint>
 <xacro:ledd index="1"/>
 <xacro:ledd index="2"/>
 <xacro:ledd index="3"/>
@@ -10,45 +23,5 @@
 <xacro:ledd index="7"/>
 <xacro:ledd index="8"/>
 <xacro:ledd index="9"/>
-<xacro:ledd index="10"/>
-<xacro:ledd index="11"/>
-<xacro:ledd index="12"/>
-<xacro:ledd index="13"/>
-<xacro:ledd index="14"/>
-<xacro:ledd index="15"/>
-<xacro:ledd index="16"/>
-<xacro:ledd index="17"/>
-<xacro:ledd index="18"/>
-<xacro:ledd index="19"/>
-<xacro:ledd index="20"/>
-<xacro:ledd index="21"/>
-<xacro:ledd index="22"/>
-<xacro:ledd index="23"/>
-<xacro:ledd index="24"/>
-<xacro:ledd index="25"/>
-<xacro:ledd index="26"/>
-<xacro:ledd index="27"/>
-<xacro:ledd index="28"/>
-<xacro:ledd index="29"/>
-<xacro:ledd index="30"/>
-<xacro:ledd index="31"/>
-<xacro:ledd index="32"/>
-<xacro:ledd index="33"/>
-<xacro:ledd index="34"/>
-<xacro:ledd index="35"/>
-<xacro:ledd index="36"/>
-<xacro:ledd index="37"/>
-<xacro:ledd index="38"/>
-<xacro:ledd index="39"/>
-<xacro:ledd index="40"/>
-<xacro:ledd index="41"/>
-<xacro:ledd index="42"/>
-<xacro:ledd index="43"/>
-<xacro:ledd index="44"/>
-<xacro:ledd index="45"/>
-<xacro:ledd index="46"/>
-<xacro:ledd index="47"/>
-<xacro:ledd index="48"/>
-<xacro:ledd index="49"/>
-<xacro:ledd index="50" end="true"/>
+<xacro:ledd index="10" end="true"/>
 </robot>
