@@ -1,8 +1,29 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ledd">
-    <xacro:property name="ledd_length" value="0.2"/>
-    <xacro:property name="ledd_dimensions" value="${ledd_length} 0.3 0.1"/>
-    <xacro:property name="motor_radius" value="0.01"/>
+
+    <xacro:property name="ledd_mass" value="2"/>
+    <xacro:property name="ledd_length" value="0.3"/>
+    <xacro:property name="ledd_width" value="0.2"/>
+    <xacro:property name="ledd_height" value="0.1"/>
+    <xacro:property name="ledd_dimensions" value="${ledd_length} ${ledd_width} ${ledd_height}"/>
+    
+    <xacro:property name="motor_mass" value="0.3"/>
+    <xacro:property name="motor_radius" value="0.07"/>
+    <xacro:property name="motor_height" value="0.1"/>
+
+    <xacro:macro name="inertial_box" params="mass length width height">
+        <inertial>
+            <mass value="${mass}"/>
+            <inertia ixx="${mass*(width**2 + height**2)/12}" ixy="0" ixz="0.0" iyy="${mass*(length**2 + height**2)/12}" iyz="0.0" izz="${mass*(length**2 + width**2)/12}"/>
+        </inertial>
+    </xacro:macro>
+
+    <xacro:macro name="inertial_cylinder" params="mass radius height">
+        <inertial>
+            <mass value="${mass}"/>
+            <inertia ixx="${mass*(3*(radius**2) + height**2)/12}" ixy="0" ixz="0.0" iyy="${mass*(3*(radius**2) + height**2)/12}" iyz="0.0" izz="${mass*(radius**2)/2}"/>
+        </inertial>
+    </xacro:macro>
 
     <!-- ======= MATERIALS ======= -->
     <material name="green">
@@ -16,23 +37,36 @@
     <!-- ======= LINKS ======= -->
     <xacro:macro name="ledd" params="index end:=false">
         <link name="link${index}">
+            <xacro:inertial_box mass="${ledd_mass}" length="${ledd_length}" width="${ledd_width}"  height="${ledd_height}"/>
             <visual>
                 <geometry>
                     <box size="${ledd_dimensions}"/>
                 </geometry>
                 <material name="green"/>
             </visual>
+            <collision>
+                <geometry>
+                    <box size="${ledd_dimensions}"/>
+                </geometry>                
+            </collision>
         </link>
 
         <xacro:unless value="${end}">
             <link name="actuator${index}">
+                <xacro:inertial_cylinder mass="${motor_mass}" radius="${motor_radius}" height="${motor_height}"/>
                 <visual name="">
                     <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 2.0"/>
                     <geometry>
-                        <cylinder radius="${motor_radius}" length="0.1"/>
+                        <cylinder radius="${motor_radius}" length="${motor_height}"/>
                     </geometry>
                     <material name="red"/>
                 </visual>
+
+                <collision>
+                    <geometry>
+                        <cylinder radius="${motor_radius}" length="${motor_height}"/>
+                    </geometry>                    
+                </collision>
             </link>
 
             <joint name="j${index}_to_act" type="revolute">
