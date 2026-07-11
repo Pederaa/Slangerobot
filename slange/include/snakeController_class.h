@@ -1,6 +1,7 @@
 #include <vector>
 #include <array>
 
+#include <joint_class.h>
 
 class snakeController
 {
@@ -9,9 +10,10 @@ private:
     int numberOfJoints;
     std::vector<std::array<double, 2>> SCPpoints;
 
+    std::vector<joint> joints;
+
     double s_head{2};
     double s_end{2};
-        
     std::vector<std::array<int, 2>> SClocation_of_joint;
 
     std::vector<std::array<double, 2>> delta_GS;
@@ -23,5 +25,6 @@ public:
     ~snakeController();
     std::array<double, 2> bezier_point(int i, double s);
     std::array<double, 2> intermediate_point(int i);
+    void updatePhi();
 
 };
