@@ -8,7 +8,8 @@ class snakeController
 private:
     int numberOfLinks;
     int numberOfJoints;
-    std::vector<std::array<double, 2>> SCPpoints;
+    std::vector<std::array<double, 2>> SCpoints;
+    std::vector<double> SCangles;
 
     std::vector<joint> joints;
 
