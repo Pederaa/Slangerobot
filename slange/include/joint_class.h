@@ -7,12 +7,15 @@ class joint{
 
         double l;
 
+        double phi_ref;
+
         public:
             joint();
             ~joint();
 
             void setTheta(double new_theta){this->theta = new_theta;}
             void setPhi(double new_phi){this->phi = new_phi;}
+            void setPhiRef(double new_phiref){ this->phi_ref = new_phiref;}
 
             double getTheta(){return this->theta;}
             double getPhi(){return this->phi;}

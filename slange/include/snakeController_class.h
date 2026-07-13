@@ -2,23 +2,26 @@
 #include <array>
 
 #include <joint_class.h>
+#include <scp_class.h>
 
 class snakeController
 {
 private:
     int numberOfLinks;
     int numberOfJoints;
-    std::vector<std::array<double, 2>> SCpoints;
+    std::vector<SCP> SCpoints;
     std::vector<double> SCangles;
 
     std::vector<joint> joints;
 
-    double s_head{2};
-    double s_end{2};
-    std::vector<std::array<int, 2>> shapeCurveParamaters;
+    double s_head;
+    double s_end;
+    std::vector<double> shapeCurveParamaters;
 
     std::vector<std::array<double, 2>> delta_GS;
     std::vector<std::array<double, 2>> alpha_GS;
+
+    double d_shead;
     
 
 public:
@@ -29,4 +32,7 @@ public:
     std::array<double, 2> intermediate_point(int i);
     void updatePhi();
 
+    void shiftShapeCurveParams();
+    void updateReferenceAngles();
+    void extendShapeCurve();
 };
