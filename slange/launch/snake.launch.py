@@ -92,7 +92,16 @@ def generate_launch_description():
             executable='state_publisher',
             name='State_publisher',
             arguments=["snake_len", str(snake_len)]
-        )
+        ),
+
+        Node(
+            package='ros_gz_bridge',
+            executable='parameter_bridge',
+            arguments=['/joint_state@sensor_msgs::msg::JointState'],
+            remappings=[('/joint_state',
+                         '/joint_state'),],
+            output = 'screen'
+        ),
     ])
 
 
@@ -100,6 +109,7 @@ def createSnakeURDF(urdf_path, snake_len):
     string = '<?xml version="1.0"?>' + '\n'
     string += '<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="slangerobot">' + '\n'
     string += '<xacro:include filename="$(find slange)/urdf/ledd.urdf"/>' + '\n'
+    string += '<xacro:include filename="$(find slange)/urdf/gazeboros2_config.urdf"/>' + '\n'
 
     string += '<link name="world_link">' + '\n'
     string += '<xacro:inertial_box mass="2" length="2" width="2" height="2"/>'
@@ -126,6 +136,7 @@ def createSnakeURDF(urdf_path, snake_len):
     for i in range(1, snake_len):
         string += f'<xacro:ledd index="{i}"/>' + '\n'
     
+    string += f'<xacro:ledd index="{snake_len}" end="true"/>' + '\n'
     string += f'<xacro:ledd index="{snake_len}" end="true"/>' + '\n'
 
     string += '</robot>'
