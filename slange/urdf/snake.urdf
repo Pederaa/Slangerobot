@@ -30,5 +30,4 @@
 <xacro:ledd index="8"/>
 <xacro:ledd index="9"/>
 <xacro:ledd index="10" end="true"/>
-<xacro:ledd index="10" end="true"/>
 </robot>

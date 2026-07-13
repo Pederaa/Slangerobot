@@ -56,12 +56,12 @@ def generate_launch_description():
         # ),
         
         # Åpner et rviz vindu
-        # Node(
-        #     package='rviz2',
-        #     executable='rviz2',
-        #     arguments=['-d', rviz_config_path],
-        #     output='screen'
-        # ),
+        Node(
+            package='rviz2',
+            executable='rviz2',
+            arguments=['-d', rviz_config_path],
+            output='screen'
+        ),
 
         Node(
             package='robot_state_publisher',
@@ -136,7 +136,6 @@ def createSnakeURDF(urdf_path, snake_len):
     for i in range(1, snake_len):
         string += f'<xacro:ledd index="{i}"/>' + '\n'
     
-    string += f'<xacro:ledd index="{snake_len}" end="true"/>' + '\n'
     string += f'<xacro:ledd index="{snake_len}" end="true"/>' + '\n'
 
     string += '</robot>'
