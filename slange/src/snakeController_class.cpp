@@ -63,6 +63,20 @@ std::array<double, 2> snakeController::intermediate_point(int i){
     return intermediate_point;
 }
 
+std::array<double, 2> snakeController::shape_curve_point(double s){
+    if (s < 0 || s > 10){ //Erstatt med SCP
+         throw std::invalid_argument("s > max s");
+    }
+
+    int k = floor(s);
+
+    if (s == 10){
+        return this->bezier_point(10-2, 1.0);
+    }
+
+    return this->bezier_point(k, s-k);
+}
+
 void snakeController::updatePhi(){
     for (int i=0; i<this->joints.size()-1; i++){
         this->joints[i].setPhi(this->joints[i+1].getTheta() - this->joints[i].getTheta());
