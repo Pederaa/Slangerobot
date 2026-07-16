@@ -26,7 +26,7 @@ if(BUILD_TESTING)
 endif()
 
 install(DIRECTORY
-  launch urdf rviz worlds config
+  launch urdf rviz worlds config plugins
   DESTINATION share/${PROJECT_NAME}/
 )
 

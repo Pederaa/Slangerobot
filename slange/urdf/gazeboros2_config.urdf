@@ -1,13 +1,24 @@
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robot_name">
-    <ros2_control name="slangerobot" type="system">
-        <hardware>
-            <plugin>gz_ros2_control/GazeboSimSystem</plugin>
-        </hardware>
-    </ros2_control>
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ledd">
+<ros2_control name="slangerobot" type="system">   
+    <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        <param name="position_proportional_gain">3000</param>
+    </hardware><joint name="j1_to_act"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+        <joint name="j2_to_act"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+        <joint name="j3_to_act"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+        <joint name="j4_to_act"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+        <joint name="j5_to_act"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+        <joint name="j6_to_act"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+        <joint name="j7_to_act"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+        <joint name="j8_to_act"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+        <joint name="j9_to_act"><command_interface name="position"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+        
+</ros2_control>
 
-    <gazebo>
-        <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-        <parameters>$(find slange)/config/snake.yaml</parameters>
-        </plugin>
-    </gazebo>
+<gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>/root/ros_ws/install/slange/share/slange/config/snake.yaml</parameters>
+    </plugin>
+</gazebo>
 </robot>

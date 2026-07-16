@@ -11,7 +11,7 @@ Visualization Manager:
     - Alpha: 0.8
       Class: rviz_default_plugins/RobotModel
       Description Topic:
-        Value: /robot_description
+        Value: /forward_position_controller/commands
       Name: Slange
       Value: true
     - Class: rviz_default_plugins/TF

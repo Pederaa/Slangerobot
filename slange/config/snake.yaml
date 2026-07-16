@@ -1,3 +1,14 @@
+
 controller_manager:
   ros__parameters:
-    update_rate: 1000  # Hz
+    update_rate: 30
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    forward_position_controller:
+      type: forward_command_controller/ForwardCommandController
+
+forward_position_controller:
+  ros__parameters:
+    joints: [j1_to_act, j2_to_act, j3_to_act, j4_to_act, j5_to_act, j6_to_act, j7_to_act, j8_to_act, j9_to_act]
+    interface_name: position
+    
