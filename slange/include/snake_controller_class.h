@@ -3,14 +3,18 @@
 
 #include <joint_class.h>
 #include <scp_class.h>
+#include <rclcpp/rclcpp.hpp>
 
-class snake_controller
+
+class snake_controller : public rclpp::Node
 {
 private:
+    rclcpp::Publisher<std_msgs::msg::Float64MultiArray >::SharedPtr joint_ref_pub;
+    rclcpp::TimerBase::SharedPtr timer_;
+
     int number_of_links;
     int number_of_joints;
     std::vector<SCP> shape_curve_points;
-    std::vector<double> shape_curve_angles;
 
     std::vector<joint> joints;
 

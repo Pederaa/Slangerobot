@@ -6,27 +6,33 @@
 #include <snake_controller_class.h>
 #include <scp_class.h>
 
-snake_controller::snake_controller(int number_of_links)
+snake_controller::snake_controller(rclcpp::NodeOptions options, int number_of_links) : rclcpp::Node("state_publisher", options)
 {
+    joint_ref_pub = this->create_publisher<std_msgs::msg::Float64MultiArray>("/joint/reference_values", 10);
+
     this->number_of_links = number_of_links;
     this->number_of_joints = number_of_links -1;
 
     this->d_shead = 4;
 
     this->shape_curve_points = {
-        {3/2, 1},
-        {3/2, 1},
-        {3/2, -1},
-        {3/2, -1},
+        SCP(3/2, 1, 1),
+        SCP(3/2, 1, 0),
+        SCP(3/2, -1, -1),
+        SCP(3/2, -1, 0)
     };
 
-    this->shape_curve_angles = {
-        1, 0, -1, 0
-    };
+    timer_=this->create_wall_timer(33ms,std::bind(&snake_controller::publish,this));
+
+
 }
 
 snake_controller::~snake_controller()
 {
+}
+
+void snake_controller::publish(){
+    
 }
 
 std::array<double, 2> snake_controller::bezier_point(int i, double s){
