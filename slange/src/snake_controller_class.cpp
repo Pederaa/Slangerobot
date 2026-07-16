@@ -3,6 +3,8 @@
 #include <cmath>
 #include <stdexcept>
 
+#include <std_msgs/msg/float64_multi_array.hpp>
+
 #include <snake_controller_class.h>
 #include <scp_class.h>
 
@@ -32,7 +34,13 @@ snake_controller::~snake_controller()
 }
 
 void snake_controller::publish(){
-    
+    std_msgs::msg::Float64MultiArray msg;
+
+    for (int i=0; i<joints.size(); i++){
+        msg.data.at(i) = joints.phi_ref;
+    }
+
+    this->joint_ref_pub->publish(msg);
 }
 
 std::array<double, 2> snake_controller::bezier_point(int i, double s){
