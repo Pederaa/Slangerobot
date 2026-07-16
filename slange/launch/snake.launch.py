@@ -1,4 +1,4 @@
-import os, xacro
+import os, xacro, sys
 
 from launch import LaunchDescription
 from launch.substitutions import FileContent, PathJoinSubstitution, LaunchConfiguration, Command
@@ -12,6 +12,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 from ros_gz_sim.actions import GzServer
 
 from ament_index_python.packages import get_package_share_directory
+sys.path.append(os.path.join(get_package_share_directory('slange'), 'launch'))
 from snake_urdf import createMainSnake
 
 def generate_launch_description():
