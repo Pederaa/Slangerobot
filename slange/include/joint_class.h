@@ -13,10 +13,10 @@ class joint{
             joint();
             ~joint();
 
-            void setTheta(double new_theta){this->theta = new_theta;}
-            void setPhi(double new_phi){this->phi = new_phi;}
-            void setPhiRef(double new_phiref){ this->phi_ref = new_phiref;}
+            void set_theta(double new_theta){this->theta = new_theta;}
+            void set_phi(double new_phi){this->phi = new_phi;}
+            void set_phi_ref(double new_phiref){ this->phi_ref = new_phiref;}
 
-            double getTheta(){return this->theta;}
-            double getPhi(){return this->phi;}
+            double get_theta(){return this->theta;}
+            double get_phi(){return this->phi;}
     };

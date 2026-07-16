@@ -4,19 +4,19 @@
 #include <joint_class.h>
 #include <scp_class.h>
 
-class snakeController
+class snake_controller
 {
 private:
-    int numberOfLinks;
-    int numberOfJoints;
-    std::vector<SCP> SCpoints;
-    std::vector<double> SCangles;
+    int number_of_links;
+    int number_of_joints;
+    std::vector<SCP> shape_curve_points;
+    std::vector<double> shape_curve_angles;
 
     std::vector<joint> joints;
 
     double s_head;
     double s_end;
-    std::vector<double> shapeCurveParamaters;
+    std::vector<double> shape_curve_paramaters;
 
     std::vector<std::array<double, 2>> delta_GS;
     std::vector<std::array<double, 2>> alpha_GS;
@@ -25,14 +25,14 @@ private:
     
 
 public:
-    snakeController(int numberOfLinks);
-    ~snakeController();
+    snake_controller(int number_of_links);
+    ~snake_controller();
     std::array<double, 2> bezier_point(int i, double s);
     std::array<double, 2> shape_curve_point(double s);
     std::array<double, 2> intermediate_point(int i);
     void updatePhi();
 
-    void shiftShapeCurveParams();
-    void updateReferenceAngles();
-    void extendShapeCurve();
+    void shift_shape_curve_params();
+    void update_reference_angles();
+    void extend_shape_curve();
 };

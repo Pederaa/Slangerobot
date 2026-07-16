@@ -9,7 +9,7 @@
     
     <xacro:property name="motor_mass" value="0.3"/>
     <xacro:property name="motor_radius" value="0.07"/>
-    <xacro:property name="motor_height" value="0.1"/>
+    <xacro:property name="motor_height" value="0.05"/>
 
     <xacro:macro name="inertial_box" params="mass length width height">
         <inertial>

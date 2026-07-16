@@ -11,9 +11,9 @@ public:
     SCP(double x, double y, double psi);
     ~SCP();
 
-    double getX(){return this->x;}
-    double getY(){return this->y;}
-    double getPsi(){return this->psi;}
+    double get_x(){return this->x;}
+    double get_y(){return this->y;}
+    double get_psi(){return this->psi;}
 };
 
 SCP::SCP(double x, double y, double psi)

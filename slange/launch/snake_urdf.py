@@ -3,13 +3,13 @@ from ament_index_python.packages import get_package_share_directory
 
 JOINT_REGULATOR_PROP_GAIN = 3000
 
-def createMainSnake(urdf_path, config_path, gazeboconfig_path, snake_len):
-    createSnakeURDF(urdf_path, snake_len)
-    createSnakeconfig(config_path, snake_len)
-    creategazeboros2Config(gazeboconfig_path, snake_len)
+def create_main_snake(urdf_path, config_path, gazeboconfig_path, snake_len):
+    create_snake_URDF(urdf_path, snake_len)
+    create_snake_config(config_path, snake_len)
+    creategazebo_ros2_config(gazeboconfig_path, snake_len)
 
 
-def createSnakeURDF(urdf_path, snake_len):
+def create_snake_URDF(urdf_path, snake_len):
     string = '''<?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="slangerobot">
 
@@ -48,7 +48,7 @@ def createSnakeURDF(urdf_path, snake_len):
         file.write(string)
 
 
-def createSnakeconfig(config_path, snake_len):
+def create_snake_config(config_path, snake_len):
     string = '''
 controller_manager:
   ros__parameters:
@@ -73,7 +73,7 @@ forward_position_controller:
         file.write(string)
 
 
-def creategazeboros2Config(path, snake_len):
+def creategazebo_ros2_config(path, snake_len):
     config_path = os.path.join(get_package_share_directory("slange"))
 
     string = f"""<?xml version="1.0"?>

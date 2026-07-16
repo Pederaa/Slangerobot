@@ -13,7 +13,7 @@ from ros_gz_sim.actions import GzServer
 
 from ament_index_python.packages import get_package_share_directory
 sys.path.append(os.path.join(get_package_share_directory('slange'), 'launch'))
-from snake_urdf import createMainSnake
+from snake_urdf import create_main_snake
 
 def generate_launch_description():
     slange_pkg_path = get_package_share_directory("slange")
@@ -29,7 +29,7 @@ def generate_launch_description():
     rviz_config_path =  os.path.join(slange_pkg_path, 'rviz', 'urdf.rviz')
     
     snake_len = 10
-    createMainSnake(
+    create_main_snake(
         urdf_path=urdf_path, 
         config_path=config_path, 
         gazeboconfig_path=gazeboconfig_path, 
