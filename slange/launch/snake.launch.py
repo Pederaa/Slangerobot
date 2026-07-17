@@ -107,6 +107,12 @@ def generate_launch_description():
         ),
 
         Node(
+            package='slange',
+            executable='snake_controller',
+            name='snake_controller'
+        ),
+
+        Node(
             package="ros_gz_bridge",
             executable="parameter_bridge",
             arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],

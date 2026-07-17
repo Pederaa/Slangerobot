@@ -1,3 +1,5 @@
+#pragma once
+
 class joint{
     private:
         double theta = 0; // Absolute angle of the link

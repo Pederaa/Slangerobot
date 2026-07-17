@@ -3,6 +3,7 @@
 #include <cmath>
 #include <stdexcept>
 
+#include <rclcpp/rclcpp.hpp>
 #include <std_msgs/msg/float64_multi_array.hpp>
 
 #include <snake_controller_class.h>
@@ -25,8 +26,6 @@ snake_controller::snake_controller(rclcpp::NodeOptions options, int number_of_li
     };
 
     timer_=this->create_wall_timer(33ms,std::bind(&snake_controller::publish,this));
-
-
 }
 
 snake_controller::~snake_controller()
@@ -37,7 +36,7 @@ void snake_controller::publish(){
     std_msgs::msg::Float64MultiArray msg;
 
     for (int i=0; i<joints.size(); i++){
-        msg.data.at(i) = joints.phi_ref;
+        msg.data.at(i) = joints[i].get_phi();
     }
 
     this->joint_ref_pub->publish(msg);
@@ -139,4 +138,11 @@ void snake_controller::extend_shape_curve(){
             P_last.get_psi()
         );
     }
+}
+
+int main(int argc, char * argv[]){
+    rclcpp::init(argc,argv);
+    rclcpp::spin(std::make_shared<snake_controller>(rclcpp::NodeOptions(), 10));
+    rclcpp::shutdown();
+    return 0;
 }
