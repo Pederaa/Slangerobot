@@ -3,7 +3,3 @@
 joint::joint()
 {
 }
-
-joint::~joint()
-{
-}

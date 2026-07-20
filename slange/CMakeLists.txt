@@ -30,24 +30,20 @@ install(DIRECTORY
   DESTINATION share/${PROJECT_NAME}/
 )
 
-# add_executable(minimal_publisher src/minimal_publisher.cpp)
-# add_executable(minimal_subscriber src/minimal_subscriber.cpp)
 add_executable(state_publisher src/state_publisher.cpp)
-add_executable(snake_controller_class src/snake_controller_class.cpp)
+add_executable(snake_controller src/snake_controller_class.cpp)
 
-# ament_target_dependencies(minimal_publisher rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
-# ament_target_dependencies(minimal_subscriber rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
 ament_target_dependencies(state_publisher rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
-ament_target_dependencies(snake_controller_class rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
+ament_target_dependencies(snake_controller rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
 
 target_include_directories(state_publisher PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_include_directories(snake_controller_class PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(snake_controller PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 install (TARGETS
   # minimal_publisher
   # minimal_subscriber
   state_publisher
-  snake_controller_class
+  snake_controller
   DESTINATION lib/${PROJECT_NAME}
 )
 

@@ -13,7 +13,7 @@ class joint{
 
         public:
             joint();
-            ~joint();
+            ~joint(){};
 
             void set_theta(double new_theta){this->theta = new_theta;}
             void set_phi(double new_phi){this->phi = new_phi;}

@@ -25,7 +25,7 @@ snake_controller::snake_controller(rclcpp::NodeOptions options, int number_of_li
         SCP(3/2, -1, 0)
     };
 
-    timer_=this->create_wall_timer(33ms,std::bind(&snake_controller::publish,this));
+    timer_=this->create_wall_timer(1ms,std::bind(&snake_controller::publish,this));
 }
 
 snake_controller::~snake_controller()
@@ -35,7 +35,7 @@ snake_controller::~snake_controller()
 void snake_controller::publish(){
     std_msgs::msg::Float64MultiArray msg;
 
-    for (int i=0; i<joints.size(); i++){
+    for (long unsigned int i=0; i<joints.size(); i++){
         msg.data.at(i) = joints[i].get_phi();
     }
 
@@ -94,7 +94,7 @@ std::array<double, 2> snake_controller::shape_curve_point(double s){
 }
 
 void snake_controller::updatePhi(){
-    for (int i=0; i<this->joints.size()-1; i++){
+    for (long unsigned int i=0; i<this->joints.size()-1; i++){
         this->joints[i].set_phi(this->joints[i+1].get_theta() - this->joints[i].get_theta());
     }
 }
@@ -102,7 +102,7 @@ void snake_controller::updatePhi(){
 void snake_controller::shift_shape_curve_params(){
     this->s_head += d_shead;
 
-    for(int i=0; i<this->shape_curve_paramaters.size(); i++){
+    for(long unsigned int i=0; i<this->shape_curve_paramaters.size(); i++){
         shape_curve_paramaters[i] += d_shead;
     }
 
@@ -111,7 +111,7 @@ void snake_controller::shift_shape_curve_params(){
 
 void snake_controller::update_reference_angles(){
 
-    for(int i=0; i<shape_curve_points.size()-1; i++){
+    for(long unsigned int i=0; i<shape_curve_points.size()-1; i++){
         std::array<double, 2> a = this->shape_curve_point(shape_curve_paramaters[i]);
         std::array<double, 2> b = this->shape_curve_point(shape_curve_paramaters[i+1]);
         
@@ -121,7 +121,7 @@ void snake_controller::update_reference_angles(){
 }
 
 void snake_controller::extend_shape_curve(){
-    for (int i=0; i<this->delta_GS.size(); i++){
+    for (long unsigned int i=0; i<this->delta_GS.size(); i++){
         SCP P_last = shape_curve_points[-1];
         double psi_last = P_last.get_psi();
         

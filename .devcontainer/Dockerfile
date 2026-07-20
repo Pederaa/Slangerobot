@@ -2,14 +2,14 @@ FROM osrf/ros:jazzy-desktop-full
 
 SHELL [ "/bin/bash" , "-c" ]
 
-# Upgrade all packages
-RUN sudo apt update && sudo apt upgrade -y
-
-# Install essential packages
-RUN sudo apt install -y wget \
+# Upgrade all packages and nstall essential packages
+RUN sudo apt update && sudo apt upgrade -y && \
+    sudo apt install -y wget \
     ros-jazzy-ros-gz-bridge \
-    ros-jazzy-gz-ros2-control
+    ros-jazzy-gz-ros2-control \
+    ros-jazzy-ros2-controllers
 
+    
 # Create overlay workspace
 WORKDIR /root/ros_ws/src
 COPY packages.repos .
