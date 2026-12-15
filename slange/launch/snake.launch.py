@@ -17,7 +17,7 @@ from snake_urdf import create_main_snake
 
 def generate_launch_description():
     slange_pkg_path = get_package_share_directory("slange")
-    urdf_path = os.path.join(slange_pkg_path, 'urdf', 'snake.urdf')
+    snake_urdf_path = os.path.join(slange_pkg_path, 'urdf', 'build', 'snake.urdf')
 
     use_sim_time = LaunchConfiguration('use_sim_time', default='false')
     ros_gz_sim_pkg_path = get_package_share_directory("ros_gz_sim")
@@ -27,20 +27,14 @@ def generate_launch_description():
     config_path = os.path.join(slange_pkg_path, 'config', 'snake.yaml')
     # gazeboconfig_path = os.path.join(slange_pkg_path, 'urdf', 'gazeboros2_config.urdf')
     rviz_config_path =  os.path.join(slange_pkg_path, 'rviz', 'urdf.rviz')
-    plugin_path =  os.path.join(slange_pkg_path, 'urdf', 'gazebo_plugin.urdf')
+    plugin_path =  os.path.join(slange_pkg_path, 'urdf', 'build', 'gazebo_plugin.urdf')
     
     snake_len = 20
     create_main_snake(
-        urdf_path=urdf_path, 
-        config_path=config_path, 
-        gazeboconfig_path="gazeboconfig_path", 
+        snake_urdf_path=snake_urdf_path,
         plugin_path=plugin_path,
         snake_len=snake_len
         )
-
-
-    # os.environ['GZ_SIM_RESOURCE_PATH'] = os.path.join(slange_pkg_path, 'urdf')
-    # os.environ['GZ_SIM_PLUGIN_PATH'] = os.path.join(slange_pkg_path, 'plugins')
 
     bridge_params = os.path.join(
         slange_pkg_path,
@@ -79,7 +73,7 @@ def generate_launch_description():
             parameters=[{
                 'use_sim_time': use_sim_time,
                 'robot_description': ParameterValue(
-                    Command(['xacro ', urdf_path]), value_type=str
+                    Command(['xacro ', snake_urdf_path]), value_type=str
                 )
             }],
         ),
