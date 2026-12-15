@@ -2,7 +2,11 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="slangerobot">
 
     <xacro:include filename="$(find slange)/urdf/ledd.urdf"/>
-    <xacro:include filename="$(find slange)/urdf/gazeboros2_config.urdf"/>
+    
+    <gazebo>
+        <xacro:include filename="$(find slange)/urdf/gazebo_plugin.urdf"/>
+    </gazebo>
+    <!-- <xacro:include filename="$(find slange)/urdf/gazeboros2_config.urdf"/> -->
 
     <link name="world_link">
         <xacro:inertial_box mass="2" length="2" width="2" height="2"/>
@@ -33,5 +37,15 @@
 <xacro:ledd index="7"/>
 <xacro:ledd index="8"/>
 <xacro:ledd index="9"/>
-<xacro:ledd index="10" end="true"/>
+<xacro:ledd index="10"/>
+<xacro:ledd index="11"/>
+<xacro:ledd index="12"/>
+<xacro:ledd index="13"/>
+<xacro:ledd index="14"/>
+<xacro:ledd index="15"/>
+<xacro:ledd index="16"/>
+<xacro:ledd index="17"/>
+<xacro:ledd index="18"/>
+<xacro:ledd index="19"/>
+<xacro:ledd index="20" end="true"/>
 </robot>

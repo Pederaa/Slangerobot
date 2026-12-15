@@ -12,6 +12,7 @@ find_package(geometry_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
+find_package(trajectory_msgs REQUIRED)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -26,7 +27,7 @@ if(BUILD_TESTING)
 endif()
 
 install(DIRECTORY
-  launch urdf rviz worlds config plugins
+  launch urdf rviz worlds config plugins parameters
   DESTINATION share/${PROJECT_NAME}/
 )
 
@@ -36,7 +37,7 @@ add_executable(state_publisher src/state_publisher.cpp)
 
 # ament_target_dependencies(minimal_publisher rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
 # ament_target_dependencies(minimal_subscriber rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
-ament_target_dependencies(state_publisher rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
+ament_target_dependencies(state_publisher rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs trajectory_msgs)
 
 target_include_directories(state_publisher PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 

@@ -3,10 +3,11 @@ from ament_index_python.packages import get_package_share_directory
 
 JOINT_REGULATOR_PROP_GAIN = 3000
 
-def create_main_snake(urdf_path, config_path, gazeboconfig_path, snake_len):
+def create_main_snake(urdf_path, config_path, gazeboconfig_path, plugin_path, snake_len):
     create_snake_URDF(urdf_path, snake_len)
-    create_snake_config(config_path, snake_len)
-    creategazebo_ros2_config(gazeboconfig_path, snake_len)
+    # create_snake_config(config_path, snake_len)
+    # creategazebo_ros2_config(gazeboconfig_path, snake_len)
+    create_gazebo_plugin(plugin_path, snake_len)
 
 
 def create_snake_URDF(urdf_path, snake_len):
@@ -14,7 +15,11 @@ def create_snake_URDF(urdf_path, snake_len):
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="slangerobot">
 
     <xacro:include filename="$(find slange)/urdf/ledd.urdf"/>
-    <xacro:include filename="$(find slange)/urdf/gazeboros2_config.urdf"/>
+    
+    <gazebo>
+        <xacro:include filename="$(find slange)/urdf/gazebo_plugin.urdf"/>
+    </gazebo>
+    <!-- <xacro:include filename="$(find slange)/urdf/gazeboros2_config.urdf"/> -->
 
     <link name="world_link">
         <xacro:inertial_box mass="2" length="2" width="2" height="2"/>
@@ -45,6 +50,21 @@ def create_snake_URDF(urdf_path, snake_len):
     string += '</robot>'
 
     with open(urdf_path, "w") as file:
+        file.write(string)
+
+def create_gazebo_plugin(plugin_path, snake_len):
+    string = '''<gazebo>\t 
+        <plugin filename="gz-sim-joint-trajectory-controller-system" name="gz::sim::systems::JointTrajectoryController"> \n'''
+
+    for i in range(1, snake_len):
+       string += f'     <joint_name>j{i}_to_act</joint_name>\n'    
+       string += f'     <position_p_gain>500</position_p_gain>\n'
+       string += "\n"
+
+    string += '''   </plugin>\t 
+    </gazebo>'''
+
+    with open(plugin_path, "w") as file:
         file.write(string)
 
 

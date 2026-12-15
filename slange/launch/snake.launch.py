@@ -22,23 +22,31 @@ def generate_launch_description():
     use_sim_time = LaunchConfiguration('use_sim_time', default='false')
     ros_gz_sim_pkg_path = get_package_share_directory("ros_gz_sim")
     gz_launch_path = PathJoinSubstitution([ros_gz_sim_pkg_path, 'launch', 'gz_sim.launch.py'])
-
+    
     # Make urdf-file of snake given the length of the snake
     config_path = os.path.join(slange_pkg_path, 'config', 'snake.yaml')
-    gazeboconfig_path = os.path.join(slange_pkg_path, 'urdf', 'gazeboros2_config.urdf')
+    # gazeboconfig_path = os.path.join(slange_pkg_path, 'urdf', 'gazeboros2_config.urdf')
     rviz_config_path =  os.path.join(slange_pkg_path, 'rviz', 'urdf.rviz')
+    plugin_path =  os.path.join(slange_pkg_path, 'urdf', 'gazebo_plugin.urdf')
     
-    snake_len = 10
+    snake_len = 20
     create_main_snake(
         urdf_path=urdf_path, 
         config_path=config_path, 
-        gazeboconfig_path=gazeboconfig_path, 
+        gazeboconfig_path="gazeboconfig_path", 
+        plugin_path=plugin_path,
         snake_len=snake_len
         )
 
 
-    os.environ['GZ_SIM_RESOURCE_PATH'] = os.path.join(slange_pkg_path, 'urdf')
-    os.environ['GZ_SIM_PLUGIN_PATH'] = os.path.join(slange_pkg_path, 'plugins')
+    # os.environ['GZ_SIM_RESOURCE_PATH'] = os.path.join(slange_pkg_path, 'urdf')
+    # os.environ['GZ_SIM_PLUGIN_PATH'] = os.path.join(slange_pkg_path, 'plugins')
+
+    bridge_params = os.path.join(
+        slange_pkg_path,
+        'parameters',
+        'bridge_parameters.yaml'
+    )
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -81,23 +89,23 @@ def generate_launch_description():
             executable='create',
             arguments=[
                 '-topic', 'robot_description',
-                '-name', 'snake',
-                '-z', '0.5'
+                '-name', 'slangerobot',
+                '-z', '1.0'
             ],
             output='screen'
         ),
 
-        Node(
-            package='controller_manager', 
-            executable='spawner', 
-            arguments=['joint_state_broadcaster']
-        ),
+        # Node(
+        #     package='controller_manager', 
+        #     executable='spawner', 
+        #     arguments=['joint_state_broadcaster']
+        # ),
 
-        Node(
-            package='controller_manager', 
-            executable='spawner', 
-            arguments=['forward_position_controller']
-        ),
+        # Node(
+        #     package='controller_manager', 
+        #     executable='spawner', 
+        #     arguments=['forward_position_controller']
+        # ),
 
         Node(
             package='slange',
@@ -109,10 +117,9 @@ def generate_launch_description():
         Node(
             package="ros_gz_bridge",
             executable="parameter_bridge",
-            arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],
-            parameters=[{
-                "qos_overrides./tf_static.publisher.durability": "transient_local"
-            }],
+            arguments=['--ros-args',
+                       '-p',
+                       f'config_file:={bridge_params}'],
             output="screen",
-        ),
+        )
     ])

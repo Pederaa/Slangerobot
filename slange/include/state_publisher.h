@@ -10,7 +10,7 @@
 class state_publisher : public rclcpp::Node
 {
     private:
-        rclcpp::Publisher<std_msgs::msg::Float64MultiArray >::SharedPtr joint_pub_;
+        rclcpp::Publisher<trajectory_msgs::msg::JointTrajectory>::SharedPtr joint_pub_;
         std::shared_ptr<tf2_ros::TransformBroadcaster> broadcaster;
         rclcpp::TimerBase::SharedPtr timer_;
 
