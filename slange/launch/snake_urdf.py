@@ -58,6 +58,9 @@ def create_gazebo_plugin(plugin_path, snake_len):
        string += f'     <position_p_gain>500</position_p_gain>\n'
        string += "\n"
 
+
+    string += f'     <topic>/model/slangerobot/joint_target_angle</topic>\n'
+
     string += '''   </plugin>\t 
     </gazebo>'''
 

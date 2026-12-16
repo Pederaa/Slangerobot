@@ -16,8 +16,8 @@
   gz_type_name: "gz.msgs.Pose_V"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "/joint_trajectory"
-  gz_topic_name: "/model/slangerobot/joint_trajectory"
+- ros_topic_name: "/joint_target_angle"
+  gz_topic_name: "/model/slangerobot/joint_target_angle"
   ros_type_name: "trajectory_msgs/msg/JointTrajectory"
   gz_type_name: "gz.msgs.JointTrajectory"
   direction: ROS_TO_GZ

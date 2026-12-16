@@ -16,7 +16,7 @@
 using namespace std::chrono;
 
 state_publisher::state_publisher(rclcpp::NodeOptions options, int ledd_number) : rclcpp::Node("state_publisher", options){
-        joint_pub_ = this->create_publisher<trajectory_msgs::msg::JointTrajectory>("joint_trajectory", 10);
+        joint_pub_ = this->create_publisher<trajectory_msgs::msg::JointTrajectory>("joint_target_angle", 10);
         broadcaster = std::make_shared<tf2_ros::TransformBroadcaster>(this);
 
         this->ledd_number = ledd_number;
