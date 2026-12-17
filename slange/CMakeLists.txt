@@ -34,16 +34,20 @@ install(DIRECTORY
 # add_executable(minimal_publisher src/minimal_publisher.cpp)
 # add_executable(minimal_subscriber src/minimal_subscriber.cpp)
 add_executable(state_publisher src/state_publisher.cpp)
+add_executable(joint_reference_generator src/joint_reference_generator.cpp)
 
 # ament_target_dependencies(minimal_publisher rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
 # ament_target_dependencies(minimal_subscriber rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs)
 ament_target_dependencies(state_publisher rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs trajectory_msgs)
+ament_target_dependencies(joint_reference_generator rclcpp geometry_msgs sensor_msgs tf2_ros tf2_geometry_msgs trajectory_msgs)
 
 target_include_directories(state_publisher PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(joint_reference_generator PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 install (TARGETS
   # minimal_publisher
   # minimal_subscriber
+  joint_reference_generator
   state_publisher
   DESTINATION lib/${PROJECT_NAME}
 )

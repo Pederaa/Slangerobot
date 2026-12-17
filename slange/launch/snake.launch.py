@@ -90,21 +90,16 @@ def generate_launch_description():
         ),
 
         # Node(
-        #     package='controller_manager', 
-        #     executable='spawner', 
-        #     arguments=['joint_state_broadcaster']
-        # ),
-
-        # Node(
-        #     package='controller_manager', 
-        #     executable='spawner', 
-        #     arguments=['forward_position_controller']
+        #     package='slange',
+        #     executable='state_publisher',
+        #     name='State_publisher',
+        #     arguments=["snake_len", str(snake_len)]
         # ),
 
         Node(
             package='slange',
-            executable='state_publisher',
-            name='State_publisher',
+            executable='joint_reference_generator',
+            name='joint_reference_generator',
             arguments=["snake_len", str(snake_len)]
         ),
 
