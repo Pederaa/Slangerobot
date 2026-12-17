@@ -1,11 +1,11 @@
 class SCP
 {
 private:
-    double x;
-    double y;
-    double psi;
-    double theta;
-    double alpha;
+    double x;       // Global x position                     [m]
+    double y;       // Global y position                     [m]
+    double psi;     // Global angle between x_scp and x axis [rad]
+    double theta;   // Orientation in the global frame       [rad]
+    double alpha;   // Shape curvetangent at point           [rad]
 
 public:
     SCP(double x, double y, double psi);
