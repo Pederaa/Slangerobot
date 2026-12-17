@@ -104,6 +104,13 @@ def generate_launch_description():
         ),
 
         Node(
+            package='slange',
+            executable='shape_curve_manager',
+            name='shape_curve_manager',
+            arguments=["snake_len", str(snake_len)]
+        ),
+
+        Node(
             package="ros_gz_bridge",
             executable="parameter_bridge",
             arguments=['--ros-args',
