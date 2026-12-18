@@ -1,8 +1,3 @@
-#include <vector>
-#include <array>
-#include <cmath>
-#include <stdexcept>
-
 #include <snake_controller_class.h>
 #include <scp_class.h>
 

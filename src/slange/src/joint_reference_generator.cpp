@@ -29,12 +29,11 @@ joint_reference_generator::joint_reference_generator(rclcpp::NodeOptions options
             "s_head", 10,
             std::bind(&joint_reference_generator::s_head_callback, this, std::placeholders::_1)
         );
+    
+        RCLCPP_INFO(this->get_logger(), "Starting joint_reference_generator");
 
 
         this->ledd_number = ledd_number;
-
-        RCLCPP_INFO(this->get_logger(),"Starting state publisher");
-
         timer_=this->create_wall_timer(33ms,std::bind(&joint_reference_generator::publish,this));
 }
 
@@ -78,10 +77,7 @@ void joint_reference_generator::shape_curve_point_callback(const custom_rosmessa
     for (unsigned long int i=0; i<msg.list.size(); i++){
         auto p = msg.list[i];
         shape_curve_points.emplace_back(p.pos.x, p.pos.y, p.psi);
-        RCLCPP_INFO(this->get_logger(), "Adding shapecurve point x: %f, y:%f, psi:%f", p.pos.x, p.pos.y, p.psi);
     }
-    RCLCPP_INFO(this->get_logger(), "SCP added");
-
 }
 
 void joint_reference_generator::s_head_callback(const std_msgs::msg::Float32 &msg){

@@ -21,8 +21,6 @@ state_publisher::state_publisher(rclcpp::NodeOptions options, int ledd_number) :
 
         this->ledd_number = ledd_number;
 
-        RCLCPP_INFO(this->get_logger(),"Starting state publisher");
-
         timer_=this->create_wall_timer(33ms,std::bind(&state_publisher::publish,this));
     }
 

@@ -16,18 +16,24 @@ class shape_curve_manager : public rclcpp::Node{
 
         float shead_current     = 0.0;
         float vel               = 0.2;      // Virtual snake propagation velocity. [m/s]
+    
+        SCP p_first;
+        std::vector<SCP> scp_to_publish = {p_first};
+
 
     public:
         shape_curve_manager(rclcpp::NodeOptions options);
         ~shape_curve_manager();
+
+        void extend_shape_curve(std::vector<SCP> gait_segment);
         void publish();
 
 
         // Lateral undulation movement
-        std::vector<SCP> gait_segment = {
-            SCP(3/2, 1, 1),
-            SCP(3/2, 1, 0),
-            SCP(3/2, -1, -1),
-            SCP(3/2, -1, 0),
+        std::vector<SCP> gait_segment_lateral_undulation = {
+            SCP(1.5, 1.0, 1.0),
+            SCP(1.5, 1.0, 0.0),
+            SCP(1.5, -1.0, -1.0),
+            SCP(1.5, -1.0, 0.0),
         };
 };
