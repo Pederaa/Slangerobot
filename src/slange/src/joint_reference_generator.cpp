@@ -113,7 +113,7 @@ void joint_reference_generator::shift_shape_curve_params(){
 }
 
 std::array<double, 2> joint_reference_generator::bezier_point(int i, double s){
-    std::array<double, 2> P_ii1 = this->intermediate_point(i);
+    std::array<double, 2> P_ii1 = this->get_intermediate_point(i);
 
     std::array point = {
         std::pow(1-s, 2)*this->shape_curve_points[i].get_x() + 2*(1-s)*s*P_ii1[0] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_x()),

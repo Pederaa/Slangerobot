@@ -13,7 +13,7 @@ from ros_gz_sim.actions import GzServer
 
 from ament_index_python.packages import get_package_share_directory
 sys.path.append(os.path.join(get_package_share_directory('slange'), 'launch'))
-from snake_urdf import create_main_snake
+from src.slange.launch.snake_urdf import create_main_snake
 
 def generate_launch_description():
     slange_pkg_path = get_package_share_directory("slange")

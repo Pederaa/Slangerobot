@@ -22,12 +22,12 @@ class shape_curve_manager : public rclcpp::Node{
 
 
         // Lateral undulation movement
-        gait_segment = {
-            SCP(3/2, 1, 1),
-            SCP(3/2, 1, 0),
-            SCP(3/2, -1, -1),
-            SCP(3/2, -1, 0),
-        };
+        // gait_segment = {
+        //     SCP(3/2, 1, 1),
+        //     SCP(3/2, 1, 0),
+        //     SCP(3/2, -1, -1),
+        //     SCP(3/2, -1, 0),
+        // };
 
-        P = gait_segment;
+        // P = gait_segment;
 };
