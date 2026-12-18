@@ -1,7 +1,7 @@
 #include <rclcpp/rclcpp.hpp>
 // #include <geometry_msgs/msg/quaternion.hpp>
 // #include <sensor_msgs/msg/joint_state.hpp>
-// #include <std_msgs/msg/float64_multi_array.hpp>
+#include <std_msgs/msg/float32.hpp>
 #include <trajectory_msgs/msg/joint_trajectory.hpp>
 #include <scp_class.h>
 #include <custom_rosmessages/msg/scp.hpp>
@@ -19,7 +19,17 @@ using namespace std::chrono;
 
 joint_reference_generator::joint_reference_generator(rclcpp::NodeOptions options, int ledd_number) : rclcpp::Node("joint_reference_generator", options){
         joint_pub_ = this->create_publisher<trajectory_msgs::msg::JointTrajectory>("joint_target_angle", 10);
-        // broadcaster = std::make_shared<tf2_ros::TransformBroadcaster>(this);
+
+        shape_curve_point_sub_ = this->create_subscription<custom_rosmessages::msg::SCPList>(
+            "shape_curve_point", 10,
+            std::bind(&joint_reference_generator::shape_curve_point_callback, this, std::placeholders::_1)
+        );
+
+        s_head_sub_ = this->create_subscription<std_msgs::msg::Float32>(
+            "s_head", 10,
+            std::bind(&joint_reference_generator::s_head_callback, this, std::placeholders::_1)
+        );
+
 
         this->ledd_number = ledd_number;
 
@@ -59,6 +69,34 @@ int main(int argc, char * argv[]){
     rclcpp::spin(std::make_shared<joint_reference_generator>(rclcpp::NodeOptions(), snake_len));
     rclcpp::shutdown();
     return 0;
+}
+
+void joint_reference_generator::shape_curve_point_callback(const custom_rosmessages::msg::SCPList &msg){
+    shape_curve_points.clear();
+    shape_curve_points.reserve(msg.list.size());
+
+    for (unsigned long int i=0; i<msg.list.size(); i++){
+        auto p = msg.list[i];
+        shape_curve_points.emplace_back(p.pos.x, p.pos.y, p.psi);
+        RCLCPP_INFO(this->get_logger(), "Adding shapecurve point x: %f, y:%f, psi:%f", p.pos.x, p.pos.y, p.psi);
+    }
+    RCLCPP_INFO(this->get_logger(), "SCP added");
+
+}
+
+void joint_reference_generator::s_head_callback(const std_msgs::msg::Float32 &msg){
+    const double s = msg.data;
+    if (this->s_head_received_){
+        shift_shape_curve_params(s - this->s_head_prev_);
+    }
+    s_head_prev_ = s;
+    this->s_head_received_ = true;
+}
+
+void joint_reference_generator::shift_shape_curve_params(double delta){
+    for (auto &param : this->shape_curve_paramaters){
+        param += delta;
+    }
 }
 
 

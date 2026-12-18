@@ -28,7 +28,7 @@ void shape_curve_manager::publish(){
         SCP p0 = global_scp.back();
 
         SCP p;
-        p.set_x(i + p0.get_x());
+        p.set_x(1 + p0.get_x());
         p.set_y(p0.get_y());
         p.set_psi(p0.get_psi());
 
@@ -44,7 +44,10 @@ void shape_curve_manager::publish(){
         p.pos.y  = global_scp.at(i).get_y();
         p.alpha  = global_scp.at(i).get_psi();
         p.psi    = global_scp.at(i).get_psi();
+
+        shape_curve_point_msg.list.emplace_back(p);
     }
+
     this->shape_curve_point_pub_->publish(shape_curve_point_msg);
 
 

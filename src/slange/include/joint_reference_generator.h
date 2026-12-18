@@ -7,6 +7,9 @@
 #include <chrono>
 #include <vector>
 
+#include <std_msgs/msg/float32.hpp>
+#include <custom_rosmessages/msg/scp_list.hpp>
+
 #include <scp_class.h>
 
 class joint_reference_generator : public rclcpp::Node
@@ -25,6 +28,16 @@ class joint_reference_generator : public rclcpp::Node
         int ledd_number=15;
         std::vector<SCP> shape_curve_points;
         std::vector<double> shape_curve_paramaters;
+
+        rclcpp::Subscription<custom_rosmessages::msg::SCPList>::SharedPtr shape_curve_point_sub_;
+        rclcpp::Subscription<std_msgs::msg::Float32>::SharedPtr s_head_sub_;
+
+        void shape_curve_point_callback(const custom_rosmessages::msg::SCPList &msg);
+        void s_head_callback(const std_msgs::msg::Float32 &msg);
+        void shift_shape_curve_params(double delta);
+
+        double s_head_prev_ = 0.0;
+        bool s_head_received_ = false;
 
     public:
         joint_reference_generator(rclcpp::NodeOptions options, int ledd_number);
