@@ -19,9 +19,18 @@ def generate_launch_description():
     slange_pkg_path = get_package_share_directory("slange")
     snake_urdf_path = os.path.join(slange_pkg_path, 'urdf', 'build', 'snake.urdf')
 
+    vizualizer_pkg = get_package_share_directory('slange_viz')
+
     use_sim_time = LaunchConfiguration('use_sim_time', default='false')
     ros_gz_sim_pkg_path = get_package_share_directory("ros_gz_sim")
     gz_launch_path = PathJoinSubstitution([ros_gz_sim_pkg_path, 'launch', 'gz_sim.launch.py'])
+    
+    viz = IncludeLaunchDescription(PythonLaunchDescriptionSource(
+        os.path.join(get_package_share_directory('slange_viz'),
+        'launch', 
+        'vis.launch.py')
+        )
+    )
     
     # Make urdf-file of snake given the length of the snake
     config_path = os.path.join(slange_pkg_path, 'config', 'snake.yaml')
@@ -58,12 +67,14 @@ def generate_launch_description():
         ),
         
         # Åpner et rviz vindu
-        Node(
-            package='rviz2',
-            executable='rviz2',
-            arguments=['-d', rviz_config_path],
-            output='screen'
-        ),
+        # Node(
+        #     package='rviz2',
+        #     executable='rviz2',
+        #     arguments=['-d', rviz_config_path],
+        #     output='screen'
+        # ),
+
+        viz,
 
         Node(
             package='robot_state_publisher',
@@ -86,7 +97,8 @@ def generate_launch_description():
                 '-name', 'slangerobot',
                 '-z', '1.0'
             ],
-            output='screen'
+            output='screen',
+            parameters=[{'use_sim_time': use_sim_time}]
         ),
 
         # Node(
@@ -100,14 +112,16 @@ def generate_launch_description():
             package='slange',
             executable='joint_reference_generator',
             name='joint_reference_generator',
-            arguments=["snake_len", str(snake_len)]
+            arguments=["snake_len", str(snake_len)],
+            parameters=[{'use_sim_time': use_sim_time}]
         ),
 
         Node(
             package='slange',
             executable='shape_curve_manager',
             name='shape_curve_manager',
-            arguments=["snake_len", str(snake_len)]
+            arguments=["snake_len", str(snake_len)],
+            parameters=[{'use_sim_time': use_sim_time}]
         ),
 
         Node(
@@ -117,5 +131,6 @@ def generate_launch_description():
                        '-p',
                        f'config_file:={bridge_params}'],
             output="screen",
+            parameters=[{'use_sim_time': use_sim_time}]
         )
     ])
