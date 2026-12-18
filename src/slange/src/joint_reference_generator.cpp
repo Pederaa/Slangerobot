@@ -3,6 +3,8 @@
 // #include <sensor_msgs/msg/joint_state.hpp>
 // #include <std_msgs/msg/float64_multi_array.hpp>
 #include <trajectory_msgs/msg/joint_trajectory.hpp>
+#include <scp_class.h>
+#include <custom_rosmessages/msg/scp.hpp>
 
 // #include <tf2_ros/transform_broadcaster.h>
 // #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
@@ -60,7 +62,7 @@ int main(int argc, char * argv[]){
 }
 
 
-std::array<double, 2> joint_reference_generator::get_intermediate_point(int i){
+SCP joint_reference_generator::get_intermediate_point(int i){
     double P_ix = this->shape_curve_points[i].get_x();
     double P_iy = this->shape_curve_points[i].get_y();
     double P_i1x = this->shape_curve_points[i+1].get_x();
@@ -78,15 +80,16 @@ std::array<double, 2> joint_reference_generator::get_intermediate_point(int i){
 
     double s = (P_i1y - P_iy + tan(psi_i1 + alpha_i1)*(P_ix - P_i1x))/(sin(psi_i + alpha_i) - cos(psi_i + alpha_i)*tan(psi_i1 + alpha_i1));
 
-    std::array<double, 2> intermediate_point = {
+    SCP intermediate_point(
         P_ix + s*cos(psi_i + alpha_i), 
-        P_iy + s*sin(psi_i + alpha_i)
-    };
+        P_iy + s*sin(psi_i + alpha_i),
+        0
+    );
 
     return intermediate_point;
 }
 
-std::array<double, 2> joint_reference_generator::shape_curve_point(double s){
+SCP joint_reference_generator::shape_curve_point(double s){
     if (s < 0 || s > 10){ //Erstatt med SCP
          throw std::invalid_argument("s > max s");
     }
@@ -107,18 +110,18 @@ std::array<double, 2> joint_reference_generator::shape_curve_point(double s){
 // }
 
 void joint_reference_generator::shift_shape_curve_params(){
-    for(int i=0; i<this->shape_curve_paramaters.size(); i++){
+    for(size_t i=0; i<this->shape_curve_paramaters.size(); i++){
         shape_curve_paramaters[i] += 0.6;
     }
 }
 
-std::array<double, 2> joint_reference_generator::bezier_point(int i, double s){
-    std::array<double, 2> P_ii1 = this->get_intermediate_point(i);
+SCP joint_reference_generator::bezier_point(int i, double s){
+    SCP P_ii1 = this->get_intermediate_point(i+s);
 
-    std::array point = {
-        std::pow(1-s, 2)*this->shape_curve_points[i].get_x() + 2*(1-s)*s*P_ii1[0] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_x()),
-        std::pow(1-s, 2)*this->shape_curve_points[i].get_y() + 2*(1-s)*s*P_ii1[1] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_y())
-    };
+    // std::array point = {
+    //     std::pow(1-s, 2)*this->shape_curve_points[i].get_x() + 2*(1-s)*s*P_ii1[0] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_x()),
+    //     std::pow(1-s, 2)*this->shape_curve_points[i].get_y() + 2*(1-s)*s*P_ii1[1] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_y())
+    // };
 
-    return point;
+    return P_ii1;
 }

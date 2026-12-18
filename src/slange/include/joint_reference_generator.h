@@ -31,9 +31,9 @@ class joint_reference_generator : public rclcpp::Node
         ~joint_reference_generator();
 
         void publish();
-        std::array<SCP, 2> bezier_point(int i, double s);
-        std::array<SCP, 2> joint_reference_generator::get_intermediate_point(int i);
-        std::array<SCP, 2> joint_reference_generator::shape_curve_point(double s);
-        void joint_reference_generator::shift_shape_curve_params();
+        SCP bezier_point(int i, double s);
+        SCP get_intermediate_point(int i);
+        SCP shape_curve_point(double s);
+        void shift_shape_curve_params();
 
 };
