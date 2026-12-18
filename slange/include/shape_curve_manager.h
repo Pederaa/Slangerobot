@@ -13,7 +13,7 @@ class shape_curve_manager : public rclcpp::Node{
         rclcpp::TimerBase::SharedPtr timer_;
 
         float shead_current     = 0.0;
-        float vel               = 0.5;      // Virtual snake propagation velocity. [m/s]
+        float vel               = 0.2;      // Virtual snake propagation velocity. [m/s]
 
     public:
         shape_curve_manager(rclcpp::NodeOptions options);
@@ -28,4 +28,6 @@ class shape_curve_manager : public rclcpp::Node{
             SCP(3/2, -1, -1),
             SCP(3/2, -1, 0),
         };
+
+        P = gait_segment;
 };

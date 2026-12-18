@@ -58,3 +58,67 @@ int main(int argc, char * argv[]){
     rclcpp::shutdown();
     return 0;
 }
+
+
+std::array<double, 2> joint_reference_generator::get_intermediate_point(int i){
+    double P_ix = this->shape_curve_points[i].get_x();
+    double P_iy = this->shape_curve_points[i].get_y();
+    double P_i1x = this->shape_curve_points[i+1].get_x();
+    double P_i1y = this->shape_curve_points[i+1].get_y();
+
+    double psi_i = 1;
+    double alpha_i = 1;
+
+    double psi_i1 = 0.5;
+    double alpha_i1 = 0.5;
+
+    if (psi_i + alpha_i -(psi_i1 + alpha_i1) <= 0.005){
+        throw std::invalid_argument("psi_i + alpha_i = psi_i+1 + alpha_i+1");
+    }
+
+    double s = (P_i1y - P_iy + tan(psi_i1 + alpha_i1)*(P_ix - P_i1x))/(sin(psi_i + alpha_i) - cos(psi_i + alpha_i)*tan(psi_i1 + alpha_i1));
+
+    std::array<double, 2> intermediate_point = {
+        P_ix + s*cos(psi_i + alpha_i), 
+        P_iy + s*sin(psi_i + alpha_i)
+    };
+
+    return intermediate_point;
+}
+
+std::array<double, 2> joint_reference_generator::shape_curve_point(double s){
+    if (s < 0 || s > 10){ //Erstatt med SCP
+         throw std::invalid_argument("s > max s");
+    }
+
+    int k = floor(s);
+
+    if (s == 10){
+        return this->bezier_point(10-2, 1.0);
+    }
+
+    return this->bezier_point(k, s-k);
+}
+
+// void snake_controller::updatePhi(){
+//     for (int i=0; i<this->joints.size()-1; i++){
+//         this->joints[i].set_phi(this->joints[i+1].get_theta() - this->joints[i].get_theta());
+//     }
+// }
+
+void joint_reference_generator::shift_shape_curve_params(){
+    for(int i=0; i<this->shape_curve_paramaters.size(); i++){
+        shape_curve_paramaters[i] += 0.6;
+    }
+}
+
+std::array<double, 2> joint_reference_generator::bezier_point(int i, double s){
+    std::array<double, 2> P_ii1 = this->intermediate_point(i);
+
+    std::array point = {
+        std::pow(1-s, 2)*this->shape_curve_points[i].get_x() + 2*(1-s)*s*P_ii1[0] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_x()),
+        std::pow(1-s, 2)*this->shape_curve_points[i].get_y() + 2*(1-s)*s*P_ii1[1] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_y())
+    };
+
+    return point;
+}

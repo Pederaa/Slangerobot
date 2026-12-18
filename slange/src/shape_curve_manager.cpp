@@ -21,6 +21,8 @@ void shape_curve_manager::publish(){
     std_msgs::msg::Float32MultiArray shape_curve_angle_msg;
     std_msgs::msg::Float32 s_head_msg;
 
+    
+
     // Publish s_head
     this->shead_current += 33E-3*this->vel;
     s_head_msg.data = shead_current;
