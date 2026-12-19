@@ -59,10 +59,26 @@ def create_gazebo_plugin(plugin_path, snake_len):
        string += "\n"
 
 
-    string += f'     <topic>/model/slangerobot/joint_target_angle</topic>\n'
+    string += f'     <topic>/model/slangerobot/joint_target_angle</topic>\n</plugin>\t '
 
-    string += '''   </plugin>\t 
-    </gazebo>'''
+    string += f'''
+<plugin filename="gz-sim-odometry-publisher-system"
+        name="gz::sim::systems::OdometryPublisher">
+  <odom_frame>odom</odom_frame>
+  <robot_base_frame>world_link</robot_base_frame>
+  <odom_publish_frequency>50</odom_publish_frequency>
+  <odom_topic>/model/slangerobot/odometry</odom_topic>
+  <tf_topic>/model/slangerobot/tf_odom</tf_topic>
+  <dimensions>3</dimensions>
+</plugin>
+'''
+
+    string += '''
+<plugin filename="gz-sim-joint-state-publisher-system"
+        name="gz::sim::systems::JointStatePublisher"/>
+'''
+
+    string += '''\n</gazebo>'''
 
     with open(plugin_path, "w") as file:
         file.write(string)

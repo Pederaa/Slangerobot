@@ -12,15 +12,21 @@ class shape_curve_visualizer : public rclcpp::Node{
 
         void points_update(const custom_rosmessages::msg::SCPList &msg){
             visualization_msgs::msg::Marker m;
-            m.header.frame_id = "world_link";
+            m.header.frame_id = "odom";
             m.header.stamp = this->now();
             m.ns = "shape_curve";
             m.id = 0;
             m.type = visualization_msgs::msg::Marker::SPHERE_LIST;  // or LINE_STRIP for a curve
             m.action = visualization_msgs::msg::Marker::ADD;
             m.pose.orientation.w = 1.0;
-            m.scale.x = m.scale.y = m.scale.z = 0.03;
-            m.color.r = 1.0; m.color.a = 1.0;
+            
+           // Size 
+            m.scale.x = m.scale.y = m.scale.z = 0.1;
+
+            // Color
+            m.color.r = 1.0; 
+            m.color.g = 1.0;
+            m.color.a = 0.5;
 
             for (const auto &p : msg.list) {
                 m.points.push_back(p.pos);   // geometry_msgs/Point, no conversion needed

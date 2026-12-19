@@ -24,4 +24,10 @@ def generate_launch_description():
             arguments=['-d', rviz_config],
             output='screen'
         ),
+
+        # Node(
+        #     package='joint_state_publisher',
+        #     executable='joint_state_publisher',
+        #     parameters=[{'use_sim_time': True}],
+        # ),
     ])

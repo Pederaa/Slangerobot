@@ -31,9 +31,9 @@ class shape_curve_manager : public rclcpp::Node{
 
         // Lateral undulation movement
         std::vector<SCP> gait_segment_lateral_undulation = {
-            SCP(1.5, 1.0, 1.0),
-            SCP(1.5, 1.0, 0.0),
-            SCP(1.5, -1.0, -1.0),
-            SCP(1.5, -1.0, 0.0),
+            SCP(1.5*0.1, 1.0*0.1, 1.0),
+            SCP(1.5*0.1, 1.0*0.1, 0.0),
+            SCP(1.5*0.1, -1.0*0.1, -1.0),
+            SCP(1.5*0.1, -1.0*0.1, 0.0),
         };
 };

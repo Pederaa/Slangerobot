@@ -38,7 +38,7 @@ def generate_launch_description():
     rviz_config_path =  os.path.join(slange_pkg_path, 'rviz', 'urdf.rviz')
     plugin_path =  os.path.join(slange_pkg_path, 'urdf', 'build', 'gazebo_plugin.urdf')
     
-    snake_len = 20
+    snake_len = 15
     create_main_snake(
         snake_urdf_path=snake_urdf_path,
         plugin_path=plugin_path,
@@ -66,14 +66,6 @@ def generate_launch_description():
             }.items(),
         ),
         
-        # Åpner et rviz vindu
-        # Node(
-        #     package='rviz2',
-        #     executable='rviz2',
-        #     arguments=['-d', rviz_config_path],
-        #     output='screen'
-        # ),
-
         viz,
 
         Node(
@@ -101,12 +93,12 @@ def generate_launch_description():
             parameters=[{'use_sim_time': use_sim_time}]
         ),
 
-        # Node(
-        #     package='slange',
-        #     executable='state_publisher',
-        #     name='State_publisher',
-        #     arguments=["snake_len", str(snake_len)]
-        # ),
+        Node(
+            package='slange',
+            executable='state_publisher',
+            name='State_publisher',
+            arguments=["snake_len", str(snake_len)]
+        ),
 
         Node(
             package='slange',
