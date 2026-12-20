@@ -92,14 +92,7 @@ def generate_launch_description():
             output='screen',
             parameters=[{'use_sim_time': use_sim_time}]
         ),
-
-        Node(
-            package='slange',
-            executable='state_publisher',
-            name='State_publisher',
-            arguments=["snake_len", str(snake_len)]
-        ),
-
+        
         Node(
             package='slange',
             executable='joint_reference_generator',

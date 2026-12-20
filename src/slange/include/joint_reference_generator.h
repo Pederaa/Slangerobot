@@ -25,9 +25,9 @@ class joint_reference_generator : public rclcpp::Node
         double theta;   // Current orientation of the snake robot                       [rad]
 
         double angle_inc = 0.005;
-        int ledd_number=15;
+        size_t ledd_number=15;
         std::vector<SCP> shape_curve_points;
-        std::vector<double> shape_curve_paramaters;
+        std::vector<float> shape_curve_paramaters;
 
         rclcpp::Subscription<custom_rosmessages::msg::SCPList>::SharedPtr shape_curve_point_sub_;
         rclcpp::Subscription<std_msgs::msg::Float32>::SharedPtr s_head_sub_;
@@ -46,7 +46,5 @@ class joint_reference_generator : public rclcpp::Node
         void publish();
         SCP bezier_point(int i, double s);
         SCP get_intermediate_point(int i);
-        SCP shape_curve_point(double s);
-        void shift_shape_curve_params();
-
+        SCP get_shape_curve_point(float s);
 };

@@ -4,6 +4,7 @@ Panels:
     Name: Displays
     Property Tree Widget:
       Expanded:
+        - /Global Options1
         - /Grid1
         - /ShapeCurve1
       Splitter Ratio: 0.5
@@ -27,7 +28,7 @@ Visualization Manager:
         Z: 0
       Plane: XY
       Plane Cell Count: 10
-      Reference Frame: world_link
+      Reference Frame: odom
       Value: true
     - Class: rviz_default_plugins/TF
       Enabled: false
@@ -237,7 +238,7 @@ Visualization Manager:
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: world_link
+    Fixed Frame: odom
     Frame Rate: 30
   Name: root
   Tools:
@@ -251,25 +252,25 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 11.10113525390625
+      Distance: 3.9009909629821777
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 5.947263240814209
-        Y: -1.8039182424545288
-        Z: 2.140826940536499
+        X: 2.014453411102295
+        Y: -2.2590999603271484
+        Z: 1.5199447870254517
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 1.2849998474121094
+      Pitch: 1.2747962474822998
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 4.510001182556152
+      Yaw: 4.709999084472656
     Saved: ~
 Window Geometry:
   Displays:

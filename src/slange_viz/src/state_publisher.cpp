@@ -41,7 +41,7 @@ void state_publisher::publish(){
     point.time_from_start = rclcpp::Duration::from_seconds(0.05);
     msg.points.push_back(point);
 
-    this->joint_pub_->publish(msg);
+    // this->joint_pub_->publish(msg);
 }
 
 int main(int argc, char * argv[]){

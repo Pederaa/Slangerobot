@@ -18,11 +18,11 @@ shape_curve_manager::shape_curve_manager(rclcpp::NodeOptions options) : rclcpp::
 
     s_head_pub_ = this->create_publisher<std_msgs::msg::Float32>("s_head", 10);
 
-    timer_ = this->create_wall_timer(33ms,std::bind(&shape_curve_manager::publish,this));
+    timer_ = this->create_wall_timer(1s,std::bind(&shape_curve_manager::publish,this));
 
-    extend_shape_curve(this->gait_segment_lateral_undulation);
-    extend_shape_curve(this->gait_segment_lateral_undulation);
-    extend_shape_curve(this->gait_segment_lateral_undulation);
+    for (int i=0; i<20; i++){
+        extend_shape_curve(this->gait_segment_concertina);
+    }
 }
 
 shape_curve_manager::~shape_curve_manager(){}
@@ -45,7 +45,7 @@ void shape_curve_manager::publish(){
 
     // Publish s_head
     std_msgs::msg::Float32 s_head_msg;
-    this->shead_current += 33E-3*this->vel;
+    this->shead_current += 33E-1*this->vel;
     s_head_msg.data = shead_current;
     this->s_head_pub_->publish(s_head_msg);
 }
