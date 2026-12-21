@@ -20,8 +20,13 @@ shape_curve_manager::shape_curve_manager(rclcpp::NodeOptions options) : rclcpp::
 
     timer_ = this->create_wall_timer(1s,std::bind(&shape_curve_manager::publish,this));
 
+    float r = 15*0.1/(2*3.14);
+    for (int i=0; i<15; i++){
+        gait_segment_circle.push_back(SCP(r*cos(2*3.14*i/15), r*sin(2*3.14*i/15), deg2rad(i*360/15)));
+    }
+
     for (int i=0; i<20; i++){
-        extend_shape_curve(this->gait_segment_concertina);
+        extend_shape_curve(this->gait_segment_circle);
     }
 }
 
@@ -70,10 +75,10 @@ void shape_curve_manager::extend_shape_curve(std::vector<SCP> gait_segment){
 
 void shape_curve_manager::flush(int s_last){
     if (s_last < 0 || s_last > this->shead_current){
-        throw std::invalid_argument("s_last cannot be %d", s_last);
+        throw std::invalid_argument("invalid s_last");
     }
 
-    this->scp_to_publish.erase(0, s_last);
+    this->scp_to_publish.erase(scp_to_publish.begin(), scp_to_publish.begin() + s_last);
     this->shead_current -= s_last;
 
     this->publish();

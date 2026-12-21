@@ -7,8 +7,9 @@
 
 #include <scp_class.h>
 
-float deg2rad(float deg):
+float deg2rad(float deg){
     return deg*3.14/180;
+}
 
 class shape_curve_manager : public rclcpp::Node{
     private:
@@ -51,4 +52,6 @@ class shape_curve_manager : public rclcpp::Node{
 
             SCP(10*0.1, 0, deg2rad(80.0)),
         };
+
+        std::vector<SCP> gait_segment_circle = {};
     };
