@@ -26,22 +26,14 @@ joint_reference_generator::joint_reference_generator(rclcpp::NodeOptions options
             std::bind(&joint_reference_generator::shape_curve_point_callback, this, std::placeholders::_1)
         );
         
-        RCLCPP_INFO(this->get_logger(), "A");
-
         s_head_sub_ = this->create_subscription<std_msgs::msg::Float32>(
             "s_head", 10,
             std::bind(&joint_reference_generator::s_head_callback, this, std::placeholders::_1)
         );
     
-        RCLCPP_INFO(this->get_logger(), "Starting joint_reference_generator");
-
-        RCLCPP_INFO(this->get_logger(), "B");
-
         for (size_t i=0; i<this->ledd_number; i++){
             this->shape_curve_paramaters.push_back(static_cast<float>(i));
         }
-        RCLCPP_INFO(this->get_logger(), "C");
-
         this->ledd_number = ledd_number;
         timer_=this->create_wall_timer(33ms,std::bind(&joint_reference_generator::publish,this));
 }
@@ -73,9 +65,6 @@ void joint_reference_generator::publish(){
         if (i > this->shape_curve_paramaters.size()-1){
             break;
         }
-        // RCLCPP_INFO(this->get_logger(), "B");
-        // RCLCPP_INFO(this->get_logger(), "Value %i is %i", );
-        // RCLCPP_INFO(this->get_logger(), "V");
 
         float s_value = this->shape_curve_paramaters.at(i-1);
         int k = floor(s_value);
@@ -95,8 +84,6 @@ void joint_reference_generator::publish(){
         msg.joint_names.push_back("j" + std::to_string(i) + "_to_act");
         point.positions.push_back(phi_ref);
         //point.positions.push_back(0.8*sin(0.05*time - 0.3*i));
-        RCLCPP_INFO(this->get_logger(), "C");
-
     }
 
     this->time += 1;
@@ -120,18 +107,13 @@ int main(int argc, char * argv[]){
 }
 
 void joint_reference_generator::shape_curve_point_callback(const custom_rosmessages::msg::SCPList &msg){
-    RCLCPP_INFO(this->get_logger(), "oldsize = %ld", msg.list.size());
-
-    RCLCPP_INFO(this->get_logger(), "E");
     this->shape_curve_points.clear();
     this->shape_curve_points.reserve(msg.list.size());
 
     for (unsigned long int i=0; i<msg.list.size(); i++){
         auto p = msg.list[i];
-        // RCLCPP_INFO(this->get_logger(), "New SCP-point: (x=%f, y=%f, psi=%f)", p.pos.x, p.pos.y, p.psi);
         this->shape_curve_points.emplace_back(SCP(p.pos.x, p.pos.y, p.psi));
     }
-    RCLCPP_INFO(this->get_logger(), "newsize = %ld", this->shape_curve_points.size());
 }
 
 void joint_reference_generator::s_head_callback(const std_msgs::msg::Float32 &msg){

@@ -7,6 +7,9 @@
 
 #include <scp_class.h>
 
+float deg2rad(float deg):
+    return deg*3.14/180;
+
 class shape_curve_manager : public rclcpp::Node{
     private:
         rclcpp::Publisher<custom_rosmessages::msg::SCPList>::SharedPtr shape_curve_point_pub_;
@@ -20,14 +23,14 @@ class shape_curve_manager : public rclcpp::Node{
         SCP p_first;
         std::vector<SCP> scp_to_publish = {p_first};
 
+        void publish();
+
+        void extend_shape_curve(std::vector<SCP> gait_segment);
+        void flush(int s_last); // Delete old shape_curve points and reset 
 
     public:
         shape_curve_manager(rclcpp::NodeOptions options);
         ~shape_curve_manager();
-
-        void extend_shape_curve(std::vector<SCP> gait_segment);
-        void publish();
-
 
         // Lateral undulation movement
         std::vector<SCP> gait_segment_lateral_undulation = {
@@ -39,14 +42,13 @@ class shape_curve_manager : public rclcpp::Node{
         
         
         std::vector<SCP> gait_segment_concertina = {
-            SCP(0.1, 1.5*0.1, 0),
-            SCP(0.1, -1.5*0.1, 3.14*4/3),
-            SCP(0.1, -1.5*0.1, 0),
-            SCP(0.1, 1.5*0.1, -3.14*4/3),
-            SCP(0.1, 1.5*0.1, 0),
-            SCP(0.1, -1.5*0.1, 3.14*4/3),
+            SCP(0.1, 1.5*0.1, deg2rad(0.0)),
+            SCP(0.1, -1.5*0.1, deg2rad(80.0)),
+            SCP(0.1, -1.5*0.1, deg2rad(0.0)),
+            SCP(0.1, 1.5*0.1, deg2rad(-80.0)),
+            SCP(0.1, 1.5*0.1, deg2rad(0.0)),
+            SCP(0.1, -1.5*0.1, deg2rad(80.0)),
 
-            SCP(10*0.1, 0, 0),
+            SCP(10*0.1, 0, deg2rad(80.0)),
         };
-
     };

@@ -68,6 +68,17 @@ void shape_curve_manager::extend_shape_curve(std::vector<SCP> gait_segment){
     }
 }
 
+void shape_curve_manager::flush(int s_last){
+    if (s_last < 0 || s_last > this->shead_current){
+        throw std::invalid_argument("s_last cannot be %d", s_last);
+    }
+
+    this->scp_to_publish.erase(0, s_last);
+    this->shead_current -= s_last;
+
+    this->publish();
+}
+
 int main(int argc, char * argv[]){
     rclcpp::init(argc,argv);
     rclcpp::spin(std::make_shared<shape_curve_manager>(rclcpp::NodeOptions()));
