@@ -34,7 +34,7 @@ SCP::SCP(float x, float y, float alpha)
 {
     this->x = x;
     this->y = y;
-    this->psi = alpha;
+    this->alpha = alpha;
 }
 
 SCP::~SCP()
@@ -44,8 +44,6 @@ SCP::~SCP()
 std::tuple<float, float> SCP::rotate_point_aruond_psi(float psi){
     float new_x =  cos(psi)*this->get_x() - sin(psi)*this->get_y();
     float new_y =  sin(psi)*this->get_x() + cos(psi)*this->get_y();
-
-    std::cout << new_x << "\t" << new_y << "\n";
 
     return {new_x, new_y};
 }

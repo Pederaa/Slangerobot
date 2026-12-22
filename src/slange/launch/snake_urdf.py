@@ -55,7 +55,7 @@ def create_gazebo_plugin(plugin_path, snake_len):
 
     for i in range(1, snake_len):
        string += f'     <joint_name>j{i}_to_act</joint_name>\n'    
-       string += f'     <position_p_gain>500</position_p_gain>\n'
+       string += f'     <position_p_gain>300</position_p_gain>\n'
        string += "\n"
 
 

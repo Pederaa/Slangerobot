@@ -48,9 +48,22 @@ float get_angle_at_point(SCP P0, SCP P1, SCP P2, float s){
 }
 
 
+float wrap_2pi(float value_to_wrap){
+    float pi = 3.1415;
+    while (value_to_wrap > pi){
+        value_to_wrap -= 2*pi;
+    }
+    while (value_to_wrap < -pi){
+        value_to_wrap += 2*pi;
+    }
+
+    return value_to_wrap;
+}
+
+
 void joint_reference_generator::publish(){
     trajectory_msgs::msg::JointTrajectory msg;
-    trajectory_msgs::msg::JointTrajectoryPoint point;
+    trajectory_msgs::msg::JointTrajectoryPoint phi_ref_points;
 
     // for (size_t i = 1; i < this->shape_curve_paramaters.size(); i++){
     //     if (i > this->ledd_number){
@@ -58,7 +71,7 @@ void joint_reference_generator::publish(){
     //     }
         
     //     msg.joint_names.push_back("j" + std::to_string(i) + "_to_act");
-    //     point.positions.push_back(0.0);
+    //     phi_ref_points.positions.push_back(0.0);
     // }
 
     for (size_t i = 1; i < this->shape_curve_points.size(); i++){
@@ -69,26 +82,30 @@ void joint_reference_generator::publish(){
         float s_value = this->shape_curve_paramaters.at(i-1);
         int k = floor(s_value);
         SCP P0 = this->get_shape_curve_point(k);
-        SCP P1 = this->get_intermediate_point(k);
         SCP P2 = this->get_shape_curve_point(k+1);
+        SCP P1 = this->get_intermediate_point(P0, P2);
+
         float s_rest = s_value - k;
         float theta_i = get_angle_at_point(P0, P1, P2, s_rest);
 
         P0 = this->get_shape_curve_point(k+1);
-        P1 = this->get_intermediate_point(k+1);
         P2 = this->get_shape_curve_point(k+2);
+        P1 = this->get_intermediate_point(P0, P2);
         float theta_ip1 = get_angle_at_point(P0, P1, P2, s_rest);
         
-        float phi_ref = theta_i - theta_ip1;
+        float phi_ref = wrap_2pi(theta_i - theta_ip1);
+        // RCLCPP_INFO(this->get_logger(), "P0: (x=%f, y=%f, alpha=%f)", P0.get_x(), P0.get_y(), P0.get_alpha());
+        // RCLCPP_INFO(this->get_logger(), "P1: (x=%f, y=%f, alpha=%f)", P1.get_x(), P1.get_y(), P1.get_alpha());
+        // RCLCPP_INFO(this->get_logger(), "P2: (x=%f, y=%f, alpha=%f)", P2.get_x(), P2.get_y(), P2.get_alpha());
 
         msg.joint_names.push_back("j" + std::to_string(i) + "_to_act");
-        point.positions.push_back(phi_ref);
-        //point.positions.push_back(0.8*sin(0.05*time - 0.3*i));
+        phi_ref_points.positions.push_back(phi_ref);
+        //phi_ref_points.positions.push_back(0.8*sin(0.05*time - 0.3*i));
     }
 
     this->time += 1;
-    point.time_from_start = rclcpp::Duration::from_seconds(0.05);
-    msg.points.push_back(point);
+    phi_ref_points.time_from_start = rclcpp::Duration::from_seconds(0.05);
+    msg.points.push_back(phi_ref_points);
 
     this->joint_pub_->publish(msg);
 }
@@ -112,7 +129,7 @@ void joint_reference_generator::shape_curve_point_callback(const custom_rosmessa
 
     for (unsigned long int i=0; i<msg.list.size(); i++){
         auto p = msg.list[i];
-        this->shape_curve_points.emplace_back(SCP(p.pos.x, p.pos.y, p.psi));
+        this->shape_curve_points.emplace_back(SCP(p.pos.x, p.pos.y, p.alpha));
     }
 }
 
@@ -128,27 +145,32 @@ void joint_reference_generator::s_head_callback(const std_msgs::msg::Float32 &ms
 }
 
 
-SCP joint_reference_generator::get_intermediate_point(int i){
-    double P_ix = this->shape_curve_points[i].get_x();
-    double P_iy = this->shape_curve_points[i].get_y();
-    double P_i1x = this->shape_curve_points[i+1].get_x();
-    double P_i1y = this->shape_curve_points[i+1].get_y();
-
-    double psi_i = 1;
-    double alpha_i = 1;
-
-    double psi_i1 = 0.5;
-    double alpha_i1 = 0.5;
-
-    if (psi_i + alpha_i -(psi_i1 + alpha_i1) <= 0.005){
-        throw std::invalid_argument("psi_i + alpha_i = psi_i+1 + alpha_i+1");
+SCP joint_reference_generator::get_intermediate_point(SCP P0, SCP P2){
+    if (P0.get_psi() + P0.get_alpha() -(P2.get_psi() + P2.get_alpha()) <= 0.005){
+        
+        return SCP(
+        (P0.get_x() + P2.get_x())/2, 
+        (P0.get_y() + P2.get_y())/2,
+        0
+        );
     }
 
-    double s = (P_i1y - P_iy + tan(psi_i1 + alpha_i1)*(P_ix - P_i1x))/(sin(psi_i + alpha_i) - cos(psi_i + alpha_i)*tan(psi_i1 + alpha_i1));
+    //double s = (P2.get_y() - P0.get_y() + tan(P2.get_psi() + P2.get_alpha())*(P0.get_x() - P2.get_x()))/(sin(P0.get_psi() + P0.get_alpha()) - cos(P0.get_psi() + P0.get_alpha())*tan(P2.get_psi() + P2.get_alpha()));
+
+    float num = P2.get_y() - P0.get_y() + tan(P2.get_psi() + P2.get_alpha())*(P0.get_x() - P2.get_x());
+    float den = sin(P0.get_psi() + P0.get_alpha()) - cos(P0.get_psi() + P0.get_alpha())*tan(P2.get_psi() + P2.get_alpha());
+
+    float s = num/den;
 
     SCP intermediate_point(
-        P_ix + s*cos(psi_i + alpha_i), 
-        P_iy + s*sin(psi_i + alpha_i),
+        P0.get_x() + s*cos(P0.get_psi() + P0.get_alpha()), 
+        P0.get_y() + s*sin(P0.get_psi() + P0.get_alpha()),
+        0
+    );
+
+    SCP intermediate_point2(
+        P2.get_x() + s*cos(P2.get_psi() + P2.get_alpha()), 
+        P2.get_y() + s*sin(P2.get_psi() + P2.get_alpha()),
         0
     );
 
@@ -161,12 +183,9 @@ SCP joint_reference_generator::get_shape_curve_point(float s){
     }
 
     int k = floor(s);
+    return this->shape_curve_points.at(k);
 
-    if (s == 10){
-        return this->bezier_point(10-2, 1.0);
-    }
-
-    return this->bezier_point(k, s-k);
+    // return this->bezier_point(k, s-k);
 }
 
 // void snake_controller::updatePhi(){
@@ -181,13 +200,13 @@ SCP joint_reference_generator::get_shape_curve_point(float s){
 //     }
 // }
 
-SCP joint_reference_generator::bezier_point(int i, double s){
-    SCP P_ii1 = this->get_intermediate_point(i+s);
+// SCP joint_reference_generator::bezier_point(int i, double s){
+//     SCP P_ii1 = this->get_intermediate_point(i+s);
 
-    // std::array point = {
-    //     std::pow(1-s, 2)*this->shape_curve_points[i].get_x() + 2*(1-s)*s*P_ii1[0] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_x()),
-    //     std::pow(1-s, 2)*this->shape_curve_points[i].get_y() + 2*(1-s)*s*P_ii1[1] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_y())
-    // };
+//     // std::array phi_ref_points = {
+//     //     std::pow(1-s, 2)*this->shape_curve_points[i].get_x() + 2*(1-s)*s*P_ii1[0] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_x()),
+//     //     std::pow(1-s, 2)*this->shape_curve_points[i].get_y() + 2*(1-s)*s*P_ii1[1] + std::pow(s, 2)*(this->shape_curve_points[i+1].get_y())
+//     // };
 
-    return P_ii1;
-}
+//     return P_ii1;
+// }

@@ -18,15 +18,17 @@ shape_curve_manager::shape_curve_manager(rclcpp::NodeOptions options) : rclcpp::
 
     s_head_pub_ = this->create_publisher<std_msgs::msg::Float32>("s_head", 10);
 
-    timer_ = this->create_wall_timer(1s,std::bind(&shape_curve_manager::publish,this));
+    timer_ = this->create_wall_timer(20ms,std::bind(&shape_curve_manager::publish,this));
 
-    float r = 15*0.1/(2*3.14);
-    for (int i=0; i<15; i++){
-        gait_segment_circle.push_back(SCP(r*cos(2*3.14*i/15), r*sin(2*3.14*i/15), deg2rad(i*360/15)));
+    int points_in_circle = 40;
+    float l = 0.16;
+    float r = points_in_circle*l/(2*3.14);
+    for (int i=0; i<points_in_circle; i++){
+        gait_segment_circle.push_back(SCP(r*cos(2*3.14*i/points_in_circle), r*sin(2*3.14*i/points_in_circle), deg2rad(i*360/points_in_circle)));
     }
 
-    for (int i=0; i<20; i++){
-        extend_shape_curve(this->gait_segment_circle);
+    for (int i=0; i<100; i++){
+        extend_shape_curve(this->gait_segment_lateral_undulation);
     }
 }
 
@@ -39,7 +41,7 @@ void shape_curve_manager::publish(){
         custom_rosmessages::msg::SCP p;
         p.pos.x  = scp_to_publish.at(i).get_x();
         p.pos.y  = scp_to_publish.at(i).get_y();
-        p.alpha  = scp_to_publish.at(i).get_psi();
+        p.alpha  = scp_to_publish.at(i).get_alpha();
         p.psi    = scp_to_publish.at(i).get_psi();
 
         shape_curve_point_msg.list.emplace_back(p);
@@ -50,7 +52,7 @@ void shape_curve_manager::publish(){
 
     // Publish s_head
     std_msgs::msg::Float32 s_head_msg;
-    this->shead_current += 33E-1*this->vel;
+    this->shead_current += this->vel;
     s_head_msg.data = shead_current;
     this->s_head_pub_->publish(s_head_msg);
 }
@@ -66,8 +68,8 @@ void shape_curve_manager::extend_shape_curve(std::vector<SCP> gait_segment){
         SCP p;
         p.set_x(p_prev.get_x() + x);
         p.set_y(p_prev.get_y() + y);
-        p.set_psi(p_prev.get_psi());
-        p.set_alpha(p_prev.get_alpha());
+        p.set_psi(gait_segment_point.get_psi());
+        p.set_alpha(gait_segment_point.get_alpha());
 
         this->scp_to_publish.push_back(p);
     }

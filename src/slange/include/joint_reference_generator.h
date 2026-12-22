@@ -44,7 +44,7 @@ class joint_reference_generator : public rclcpp::Node
         ~joint_reference_generator();
 
         void publish();
-        SCP bezier_point(int i, double s);
-        SCP get_intermediate_point(int i);
+        // SCP bezier_point(int i, double s);
+        SCP get_intermediate_point(SCP P0, SCP P2);
         SCP get_shape_curve_point(float s);
 };

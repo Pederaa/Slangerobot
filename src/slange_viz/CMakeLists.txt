@@ -31,7 +31,7 @@ install(DIRECTORY
 
 add_executable(shape_curve_visualizer src/shape_curve_visualizer.cpp)
 ament_target_dependencies(shape_curve_visualizer rclcpp visualization_msgs custom_rosmessages)
-target_include_directories(shape_curve_visualizer PRIVATE &{CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(shape_curve_visualizer PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 install(TARGETS 
   shape_curve_visualizer 
