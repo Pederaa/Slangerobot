@@ -2,6 +2,7 @@
 #include <std_msgs/msg/float32.hpp>
 #include <visualization_msgs/msg/marker.hpp>
 #include <custom_rosmessages/msg/scp_list.hpp>
+#include <geometry_msgs/msg/point.hpp>
 
 #include <shape_curve_visualizer.h>
 
@@ -15,16 +16,23 @@ float get_z_quat_from_rad(float ang_rad){
     return sin(ang_rad/2);
 }
 
+void shape_curve_visualizer::s_head_update(const std_msgs::msg::Float32 &msg){
+    this->current_shead = msg.data;
+}
+
+
 void shape_curve_visualizer::points_update(const custom_rosmessages::msg::SCPList &msg){
             visualization_msgs::msg::Marker m;
-            m.header.frame_id = "odom";
-            m.header.stamp = this->now();
+            m.header.frame_id = "world_link";
+            // m.header.stamp = this->now();
+            m.header.stamp = rclcpp::Time(0, 0);
             m.ns = "shape_curve_centers";
             m.id = 0;
             m.type = visualization_msgs::msg::Marker::SPHERE_LIST;  // or LINE_STRIP for a curve
             // m.type = visualization_msgs::msg::Marker::ARROW;  // or LINE_STRIP for a curve
             m.action = visualization_msgs::msg::Marker::ADD;
             m.pose.orientation.w = 1.0;
+            m.frame_locked = true;
             
            // Size 
             m.scale.x = m.scale.y = m.scale.z = 0.1;
@@ -37,7 +45,13 @@ void shape_curve_visualizer::points_update(const custom_rosmessages::msg::SCPLis
             m.color.a = 0.2;
 
             for (const auto &p : msg.list) {
-                m.points.push_back(p.pos);
+                geometry_msgs::msg::Point g;
+                g.x = p.pos.x - this->current_shead;
+                // RCLCPP_INFO(this->get_logger(), "S_head: %f", this->current_shead);
+                g.y = p.pos.y;
+                g.z = p.pos.z;
+
+                m.points.push_back(g);
             }
 
             this->marker_pub_->publish(m);
